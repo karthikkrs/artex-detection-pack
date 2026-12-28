@@ -1,0 +1,9 @@
+// ARTEX-B09: sequential numbered query scan. At least 6 requests in 10 minutes.
+// Query values look like probe0 or slow0. Repeated identical searches do not match.
+W3CIISLog
+| where TimeGenerated > ago(24h)
+| extend Query = tostring(csUriQuery)
+| where Query matches regex @"(?i)(^|&)(q|query|id|search)=[A-Za-z][A-Za-z_-]*[0-9]+"
+| extend ClientKey = iff(cIP in ("127.0.0.1", "::1"), strcat(tostring(cIP), "|", tostring(csUserAgent)), tostring(cIP))
+| summarize Requests=count(), Values=dcount(Query) by ClientKey, bin(TimeGenerated, 10m)
+| where Requests >= 6 and Values >= 6

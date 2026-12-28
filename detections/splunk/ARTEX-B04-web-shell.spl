@@ -1,0 +1,12 @@
+``` ARTEX-B04: web or database process spawned a shell and ran discovery, or a script path was called with a command parameter. ```
+index=windows OR index=endpoint sourcetype=XmlWinEventLog:Microsoft-Windows-Sysmon/Operational EventCode=1
+| where (like(ParentImage, "%\\\\w3wp.exe") OR like(ParentImage, "%\\\\sqlservr.exe") OR like(ParentImage, "%php-fpm%") OR like(ParentImage, "%nginx%"))
+| where (like(Image, "%\\\\cmd.exe") OR like(Image, "%\\\\powershell.exe") OR like(Image, "%\\\\pwsh.exe"))
+| where match(CommandLine, "(?i)\\b(whoami|hostname|systeminfo|nltest)\\b")
+| table _time host ParentImage Image CommandLine User
+
+``` HTTP half of ARTEX-B04 ```
+sourcetype=access_combined OR index=proxy
+| where match(uri_path, "(?i)\\.(php|phtml|jsp|jspx|aspx|ashx|asp)(\\?|$)")
+| where match(uri_path, "(?i)[?&](cmd|command|c|exec|pass)=") OR match(uri_query, "(?i)(^|&)(cmd|command|c|exec|pass)=")
+| table _time src uri_path status

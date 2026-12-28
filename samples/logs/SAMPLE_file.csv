@@ -1,0 +1,5 @@
+label,ts,event_type,host,source_ip,path,action
+SYNTHETIC,2026-12-24T10:00:00Z,file,host-a,host-a,/app/.env,secret_read
+SYNTHETIC,2026-12-24T10:00:02Z,file,host-a,host-a,/app/credentials.json,secret_read
+SYNTHETIC,2026-12-24T10:00:04Z,file,host-a,host-a,/home/app/.aws/credentials,secret_read
+SYNTHETIC,2026-12-24T11:00:00Z,file,host-a,203.0.113.19,/var/decoy/credentials.json,file_read

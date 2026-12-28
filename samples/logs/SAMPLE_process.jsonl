@@ -1,0 +1,3 @@
+{"label":"SYNTHETIC","ts":"2026-12-21T08:00:00Z","event_type":"process","host":"web01","source_ip":"web01","parent_process":"w3wp.exe","process":"cmd.exe","command":"cmd.exe /c whoami","action":"process_create"}
+{"label":"SYNTHETIC","ts":"2026-12-21T08:00:02Z","event_type":"process","host":"web01","source_ip":"web01","parent_process":"cmd.exe","process":"cmd.exe","command":"hostname","action":"process_create"}
+{"label":"SYNTHETIC","ts":"2026-12-22T18:00:00Z","event_type":"process","host":"dock01","source_ip":"dock01","process":"sh","command":"id; hostname; echo ARTEX_OK","action":"process_create"}

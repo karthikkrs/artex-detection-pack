@@ -1,0 +1,7 @@
+# SYNTHETIC spoofed-browser sequential scan. Equivalent pattern, not a copied public log.
+192.0.2.40 - - [20/Dec/2026:12:15:42 +0000] "GET /search?q=probe0 HTTP/1.1" 200 51 "-" "Mozilla/5.0"
+192.0.2.40 - - [20/Dec/2026:12:15:42 +0000] "GET /search?q=probe1 HTTP/1.1" 200 51 "-" "Mozilla/5.0"
+192.0.2.40 - - [20/Dec/2026:12:15:42 +0000] "GET /search?q=probe2 HTTP/1.1" 200 51 "-" "Mozilla/5.0"
+192.0.2.40 - - [20/Dec/2026:12:15:43 +0000] "GET /search?q=probe3 HTTP/1.1" 200 51 "-" "Mozilla/5.0"
+192.0.2.40 - - [20/Dec/2026:12:15:43 +0000] "GET /search?q=probe4 HTTP/1.1" 200 51 "-" "Mozilla/5.0"
+192.0.2.40 - - [20/Dec/2026:12:15:43 +0000] "GET /search?q=probe5 HTTP/1.1" 200 51 "-" "Mozilla/5.0"

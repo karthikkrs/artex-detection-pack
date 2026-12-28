@@ -1,0 +1,7 @@
+// ARTEX-B03: machine-speed HTTP burst with high error rate.
+// 127.0.0.1 and ::1 are shared proxy addresses. Do not group different clients on those addresses alone.
+W3CIISLog
+| where TimeGenerated > ago(1h)
+| extend ClientKey = iff(cIP in ("127.0.0.1", "::1"), strcat(tostring(cIP), "|", tostring(csUserAgent)), tostring(cIP))
+| summarize Requests=count(), Errors=countif(scStatus >= 400), Paths=dcount(csUriStem) by ClientKey, bin(TimeGenerated, 1m)
+| where Requests >= 30 and Errors * 1.0 / Requests >= 0.4 and Paths >= 10

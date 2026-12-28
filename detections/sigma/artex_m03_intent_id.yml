@@ -1,0 +1,18 @@
+title: Intent-style identifier in path, account, or command
+id: 8c1a0d2e-4b77-4f1a-9c3e-a7e1b03a0103
+status: experimental
+description: Supporting marker for i plus digits in paths or names. Other agent frameworks can leave the same pattern.
+author: ARTEX Detection Pack
+date: 2026-12-27
+references:
+  - https://threatlandscape.io/blog/artex-fingerprint-intent-id-detection-december-2026
+logsource:
+  category: file_event
+detection:
+  selection:
+    TargetFilename|re: '(^|[/\\])i[0-9]{3,}[_/\\]'
+  condition: selection
+falsepositives:
+  - Folders named i2024
+  - Other frameworks that use intent IDs
+level: low

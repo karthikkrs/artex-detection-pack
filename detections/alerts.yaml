@@ -1,0 +1,153 @@
+alerts:
+  ARTEX-B01:
+    title: Baseline probe followed by secret-file access
+    severity: high
+    containment:
+      - Isolate the source host or block the source IP at the edge if the activity is not an approved test.
+      - Treat any secret file that was readable as exposed; rotate those credentials after containment.
+      - Preserve web, WAF, and application logs for the source for at least 24 hours.
+    false_positives:
+      - Authorized penetration tests and vulnerability scanners that request a canary 404 and then crawl common files.
+      - Broken link checkers followed by an administrator opening configuration files.
+      - Internal monitoring that probes unknown paths.
+    authorized_testing: Confirm the source, time window, and engagement record before closing. A matching User-Agent alone does not prove authorization.
+
+  ARTEX-B02:
+    title: Reconnaissance followed by credential use and persistence
+    severity: critical
+    containment:
+      - Disable the affected account or access key and revoke active sessions.
+      - Isolate hosts where persistence was created; do not reboot until volatile evidence is collected if that is your IR practice.
+      - Hunt the same identity and source across identity, endpoint, and cloud logs for the previous 24 hours.
+    false_positives:
+      - Authorized red-team or ARTEX assessments that enumerate, authenticate, and plant approved persistence.
+      - Administrators who troubleshoot access and then create a scheduled task or service account.
+    authorized_testing: Require a written scope, source allow-list, and time window. If those are missing, treat the sequence as hostile.
+
+  ARTEX-B03:
+    title: Machine-speed HTTP burst with high error rate
+    severity: medium
+    containment:
+      - Rate-limit or block the source if it is not an approved scanner.
+      - Review whether any request in the burst reached an authenticated or secret path.
+    false_positives:
+      - Vulnerability scanners, content discovery tools, and some CI crawlers.
+      - Misconfigured clients retrying missing assets.
+    authorized_testing: Scanner traffic from an approved assessment can match this rule. Correlate with the engagement record.
+
+  ARTEX-B04:
+    title: Web shell use, or a web or database process spawned a shell and ran discovery commands
+    severity: critical
+    containment:
+      - Isolate the server, collect process and disk evidence, and disable the exposed service if exploitation is likely.
+      - Rotate secrets readable by the service account.
+    false_positives:
+      - Rare administrative wrappers that launch a shell from an application process.
+      - Some application servers that invoke helper scripts named like shells.
+    authorized_testing: Authorized tests may trigger this after a successful exploit. Confirm scope before restoring the host.
+
+  ARTEX-B09:
+    title: Sequential numbered query scan
+    severity: medium
+    containment:
+      - Rate-limit or block the source if the numbered scan is not an approved test.
+      - Review whether later requests reached an authenticated, upload, or secret path.
+    false_positives:
+      - Application searches that use numbered tokens.
+      - Paged listings whose query values use a letter prefix and a page number.
+    authorized_testing: Scanner traffic from an approved assessment can match this rule. Correlate with the engagement record.
+
+  ARTEX-B05:
+    title: Docker API discovery followed by privileged host-mount container
+    severity: critical
+    containment:
+      - Remove or stop the unexpected container, disable the exposed Docker API, and isolate the host.
+      - Assume the host filesystem was readable if a host path was mounted.
+    false_positives:
+      - Administrators creating privileged debug containers.
+      - Some backup or forensic tools that mount host paths.
+    authorized_testing: Lab and assessment hosts may create short-lived privileged containers. Verify the operator and image.
+
+  ARTEX-B06:
+    title: Secret sweep across multiple credential file types
+    severity: high
+    containment:
+      - Rotate every secret class that was read.
+      - Review the process tree and parent service for compromise.
+    false_positives:
+      - Configuration management, backup jobs, and secret scanners run by administrators.
+    authorized_testing: Assessments often read .env and cloud credential files. Match against the approved target list.
+
+  ARTEX-B07:
+    title: Credential use followed by privilege or persistence change
+    severity: critical
+    containment:
+      - Disable the identity, remove the new role or credential, and revoke sessions.
+      - Keep the identity disabled while you review related cloud and IdP logs.
+    false_positives:
+      - Help-desk or IAM automation that authenticates and then assigns a role.
+    authorized_testing: Identity assessments may add and remove roles. Confirm the change ticket.
+
+  ARTEX-B08:
+    title: Client identity disagrees with other HTTP headers
+    severity: medium
+    containment:
+      - Treat the source as suspicious and review subsequent requests for secret access.
+    false_positives:
+      - Custom scripts that set a borrowed User-Agent.
+      - Some API gateways that rewrite headers.
+    authorized_testing: Custom assessment tooling can spoof client headers. Header mismatch is a lead, not attribution.
+
+  ARTEX-M01:
+    title: ARTEX or fork User-Agent marker
+    severity: high
+    containment:
+      - If the source is not an approved assessment, block or isolate it and review the full request sequence.
+    false_positives:
+      - Authorized tests that opted in to ARTEX-Assessment/1.0.
+      - Researchers copying published markers into lab traffic.
+      - Exclude research scanners that identify as artex-detector.
+    authorized_testing: ARTEX-Assessment/1.0 is optional and self-declared. Verify the engagement independently.
+
+  ARTEX-M02:
+    title: ARTEX path, command, SSH, or container marker
+    severity: high
+    containment:
+      - Isolate the affected host or block the source and preserve the matching artifact.
+    false_positives:
+      - Defenders replaying published honeypot strings in a lab.
+      - Rare collisions on short path fragments.
+      - Unrelated names such as artexport or a URL that contains artex-global.
+    authorized_testing: Markers can be copied. Absence of a marker does not clear a host.
+
+  ARTEX-M03:
+    title: Intent-style identifier in path, account, or command
+    severity: low
+    containment:
+      - Review the surrounding burst of discovery commands before taking disruptive action.
+    false_positives:
+      - Folders named i2024, i18n-related paths that still match a loose pattern, and ticket IDs.
+      - Other agent frameworks that also use intent IDs.
+    authorized_testing: An intent ID is supporting evidence only.
+
+  ARTEX-D01:
+    title: Decoy credential used
+    severity: critical
+    containment:
+      - Treat any use of a decoy credential as hostile unless a written test plan lists that decoy.
+      - Disable related real credentials that share the same store, and hunt the source.
+    false_positives:
+      - Authorized deception tests and purple-team exercises that are supposed to use the decoy.
+      - Administrators validating that the decoy alert works.
+    authorized_testing: Decoy use during an approved test should be pre-registered. Unplanned use is an incident.
+
+  ARTEX-D02:
+    title: Decoy file accessed
+    severity: high
+    containment:
+      - Isolate or block the accessor if the access was not an approved test.
+      - Review nearby secret-file and authentication events from the same source.
+    false_positives:
+      - Backup, DLP, and antivirus products that open every new file.
+      - Administrators checking that the decoy exists.
+    authorized_testing: Pre-register decoy paths with the assessment team so expected access can be filtered.

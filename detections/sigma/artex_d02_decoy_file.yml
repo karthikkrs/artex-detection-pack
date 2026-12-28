@@ -1,0 +1,18 @@
+title: Decoy file accessed
+id: 8c1a0d2e-4b77-4f1a-9c3e-a7e1d02a0202
+status: experimental
+description: Access to a planted decoy file. Replace example paths with local decoys.
+author: ARTEX Detection Pack
+date: 2026-12-27
+logsource:
+  category: file_event
+detection:
+  selection:
+    TargetFilename|contains:
+      - '/var/decoy/credentials.json'
+      - '/opt/decoy/.env'
+      - '\Decoy\aws-keys.txt'
+  condition: selection
+falsepositives:
+  - Backup, DLP, or antivirus products that open new files
+level: high

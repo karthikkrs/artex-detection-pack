@@ -1,0 +1,25 @@
+``` Supplementary markers and decoys. Not executed in live Splunk for this pack. ```
+
+``` ARTEX-M01 ```
+index=proxy OR sourcetype=access_combined
+| where match(http_user_agent, "(?i)(artex-i[0-9]+|artex-fc-http/|artex-chain-dial/|artex-recon|artex-update-check|ARTEX-Assessment/|ARTEX-worker/|artex/1\\.0|artx/1\\.0|compatible; artx|ArtexFleet-Recon/|ArtexProbe|artex-enrich/|scopeweaver-enrich/|(?:^|[^A-Za-z0-9])norma/[0-9]|artex-agent/|ARTEX/[0-9]|artex/[0-9])")
+| where NOT match(http_user_agent, "(?i)artex-detector")
+
+``` ARTEX-M02 ```
+index=endpoint OR index=windows
+| where match(CommandLine, "(?i)(ARTEX_OK|ARTEX_WRITE_OK|zz_artex_verify|websehll)") OR match(ssh_banner, "SSH-2.0-ARTEX_probe") OR match(Image, "(?i)(^|[/\\\\])artex(\\.exe)?$") OR match(ParentImage, "(?i)(^|[/\\\\])artex(\\.exe)?$") OR match(CommandLine, "(?i)(^|[\\s\"'])(\\./)?([^\\s\"']*[/\\\\])?artex(\\.exe)?(\\s|$)")
+
+``` ARTEX-D01 ```
+index=auth OR sourcetype=azure:aad:signin
+| where user IN ("decoy.backup.admin", "svc-decoy-sql") OR credential_id IN ("AKIADECOYEXAMPLE01")
+
+``` ARTEX-D02 ```
+index=endpoint
+| where like(file_path, "%/var/decoy/%") OR like(file_path, "%/opt/decoy/%") OR like(file_path, "%\\\\Decoy\\\\%")
+
+``` ARTEX-B07 ```
+index=cloud OR index=windows
+| eval stage=if(action="success" OR EventCode=4624, "cred", if(like(operation, "%role%") OR EventCode=4720, "priv", "other"))
+| where stage!="other"
+| stats earliest(eval(if(stage="cred", _time, null))) as cred_time earliest(eval(if(stage="priv", _time, null))) as priv_time values(stage) as stages by user
+| where isnotnull(cred_time) AND isnotnull(priv_time) AND priv_time>=cred_time AND (priv_time-cred_time)<=3600

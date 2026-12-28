@@ -1,0 +1,17 @@
+``` ARTEX-B02: suspicious recon, credential use, then persistence within 24 hours.
+    Ordinary uri_path values are not recon. Stages must occur in that order.
+    Actor is source IP when present, otherwise host and user.
+    Not executed in live Splunk. ```
+(index=proxy OR index=waf OR sourcetype=access_combined OR index=windows OR index=cloud OR sourcetype=linux_secure)
+| eval recon=if(
+    match(uri_path, "(?i)(zz_artx_bogus_|artx-bogus-|__artex_nonexistent_|zzz-nonexistent-|this-page-does-not-exist-|/[a-z0-9_-]*bogus[a-z0-9_.-]*)")
+    OR match(uri_path, "(?i)(^|/)(\\.env(\\.[^/\\s]+)?|credentials(\\.json)?|wp-config\\.php|\\.git(/.*)?|id_rsa|aws/credentials|appsettings\\.json|web\\.config)(/|$|\\?)")
+    OR (status=404 AND match(uri_path, "(?i)(^|/)(admin|administrator|wp-admin|wp-login|phpmyadmin|actuator|server-status|\\.git|\\.env|manager/html)(/|$)")),
+    1, 0)
+| eval cred=if(action="success" OR EventCode=4624 OR signature="Sign-in success" OR match(_raw, "Accepted (password|publickey)"), 1, 0)
+| eval persist=if(EventCode IN (4698,4720,7045) OR action="container_create" OR action="scheduled_task_create" OR like(operation, "%role%"), 1, 0)
+| where recon=1 OR cred=1 OR persist=1
+| eval actor=if(isnotnull(src) AND src!="", src, host."|".user)
+| stats earliest(eval(if(recon=1, _time, null))) as recon_time earliest(eval(if(cred=1, _time, null))) as cred_time earliest(eval(if(persist=1, _time, null))) as persist_time values(user) as users by actor
+| where isnotnull(recon_time) AND isnotnull(cred_time) AND isnotnull(persist_time)
+| where cred_time>=recon_time AND persist_time>=cred_time AND (persist_time-recon_time)<=86400

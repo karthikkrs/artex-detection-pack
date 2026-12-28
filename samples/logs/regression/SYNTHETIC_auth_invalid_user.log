@@ -1,0 +1,4 @@
+# SYNTHETIC OpenSSH-style failures, including Invalid user.
+Dec 10 06:55:46 lab sshd[24200]: Invalid user webmaster from 203.0.113.10
+Dec 10 06:55:47 lab sshd[24200]: Failed password for invalid user webmaster from 203.0.113.10 port 51222 ssh2
+Dec 10 06:55:48 lab sshd[24200]: Connection closed by 203.0.113.10 [preauth]

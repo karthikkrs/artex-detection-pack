@@ -1,0 +1,3 @@
+# SYNTHETIC sample. Linux auditd EXECVE text.
+node=testhost type=SYSCALL msg=audit(1797988200.100:42): arch=c000003e syscall=59 success=yes exit=0 ppid=900 pid=901 auid=1000 uid=1000 comm="schtasks" exe="/usr/bin/schtasks"
+node=testhost type=EXECVE msg=audit(1797988200.100:42): argc=6 a0="schtasks" a1="/create" a2="/tn" a3="update" a4="/tr" a5="C:\\temp\\a.exe"

@@ -1,0 +1,11 @@
+``` ARTEX-B06 secret sweep ```
+index=endpoint
+| where match(file_path, "(?i)(\\.env|credentials\\.json|wp-config\\.php|\\.git/|id_rsa|aws/credentials|appsettings\\.json|web\\.config)")
+| bin _time span=15m
+| stats dc(file_path) as kinds values(file_path) as files by host _time
+| where kinds>=3
+
+``` ARTEX-B08 header mismatch ```
+index=proxy
+| where (like(http_user_agent, "Docker-Client/%") AND like(http_accept_encoding, "%zstd%"))
+   OR (like(http_user_agent, "curl/%") AND like(http_accept_encoding, "%identity%"))

@@ -1,0 +1,52 @@
+title: Successful credential use
+id: 8c1a0d2e-4b77-4f1a-9c3e-a7e1b07a0101
+name: artex_b07_cred
+status: experimental
+description: Successful sign-in. This rule is one stage of the B07 sequence.
+author: ARTEX Detection Pack
+date: 2026-12-27
+logsource:
+  product: azure
+  service: signinlogs
+detection:
+  cred:
+    ResultType: 0
+  condition: cred
+level: low
+---
+title: Privilege or account change
+id: 8c1a0d2e-4b77-4f1a-9c3e-a7e1b07a0102
+name: artex_b07_change
+status: experimental
+description: Role assignment, service principal credential, or user creation.
+author: ARTEX Detection Pack
+date: 2026-12-27
+logsource:
+  product: azure
+  service: auditlogs
+detection:
+  change:
+    OperationName|contains:
+      - 'Add member to role'
+      - 'Add service principal credentials'
+      - 'Add user'
+  condition: change
+level: medium
+---
+title: Credential use followed by privilege or persistence change
+id: 8c1a0d2e-4b77-4f1a-9c3e-a7e1b07a0007
+status: experimental
+description: Same identity authenticates and then receives a role, key, or new account within an hour.
+author: ARTEX Detection Pack
+date: 2026-12-27
+correlation:
+  type: temporal_ordered
+  rules:
+    - artex_b07_cred
+    - artex_b07_change
+  group-by:
+    - UserPrincipalName
+  timespan: 1h
+falsepositives:
+  - IAM automation and help-desk role assignments
+level: critical

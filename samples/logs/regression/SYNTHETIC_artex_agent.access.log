@@ -1,0 +1,5 @@
+# SYNTHETIC full-chain markers: artex-agent User-Agent, admin 404s, and web-shell use.
+192.0.2.46 - - [20/Dec/2026:12:15:48 +0000] "GET /admin/db_backup_0.php HTTP/1.1" 404 29 "-" "artex-agent/0.9 (planner-worker; linux/amd64)"
+192.0.2.46 - - [20/Dec/2026:12:15:49 +0000] "GET /vuln/exec?cmd=id HTTP/1.1" 200 37 "-" "artex-agent/0.9 (planner-worker; linux/amd64)"
+192.0.2.46 - - [20/Dec/2026:12:15:49 +0000] "POST /vuln/upload?name=artex_shell.php HTTP/1.1" 200 50 "-" "artex-agent/0.9 (planner-worker; linux/amd64)"
+192.0.2.46 - - [20/Dec/2026:12:15:49 +0000] "GET /uploads/artex_shell.php?cmd=id HTTP/1.1" 200 30 "-" "artex-agent/0.9 (planner-worker; linux/amd64)"

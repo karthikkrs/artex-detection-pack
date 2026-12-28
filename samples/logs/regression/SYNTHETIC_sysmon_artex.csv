@@ -1,0 +1,4 @@
+UtcTime,EventID,Computer,User,Image,CommandLine,ParentImage
+2026-11-21T14:00:00Z,1,pentest-02,operator,/usr/local/bin/artex,/usr/local/bin/artex -addr 127.0.0.1:8787,/bin/bash
+2026-11-21T14:01:20Z,1,pentest-02,operator,/bin/bash,bash -c 'nmap -sV -Pn 192.0.2.10',/usr/local/bin/artex
+2026-11-28T23:41:25Z,1,lab-artex,lab,/tmp/opt/artex-dir/artex,./artex -data /tmp/opt/data,/usr/bin/bash

@@ -1,0 +1,22 @@
+title: Web shell upload or script command request
+id: 8c1a0d2e-4b77-4f1a-9c3e-a7e1b04a0104
+status: experimental
+description: >
+  Detects a request to a script path with a command parameter, including use of
+  an uploaded web shell. This is the HTTP half of ARTEX-B04.
+author: ARTEX Detection Pack
+date: 2026-12-27
+tags:
+  - attack.execution
+  - attack.t1505.003
+logsource:
+  category: webserver
+detection:
+  selection_script:
+    cs-uri-stem|re: '(?i)\.(php|phtml|jsp|jspx|aspx|ashx|asp)$'
+  selection_cmd:
+    cs-uri-query|re: '(?i)(^|&)(cmd|command|c|exec|pass)='
+  condition: selection_script and selection_cmd
+falsepositives:
+  - Rare application endpoints that accept a command parameter on a script path
+level: critical

@@ -1,0 +1,35 @@
+title: ARTEX path, command, SSH, or container marker
+id: 8c1a0d2e-4b77-4f1a-9c3e-a7e1b02a0102
+status: experimental
+description: Supplementary markers observed in public honeypot reporting. Operators can rename these.
+author: ARTEX Detection Pack
+date: 2026-12-27
+references:
+  - https://jamesbrine.com.au/intel/artex/
+logsource:
+  category: process_creation
+detection:
+  selection_cmd:
+    CommandLine|contains:
+      - 'ARTEX_OK'
+      - 'ARTEX_WRITE_OK'
+      - 'zz_artex_verify'
+      - 'websehll'
+  selection_process:
+    Image|endswith:
+      - '/artex'
+      - '\artex'
+      - '/artex.exe'
+      - '\artex.exe'
+  selection_parent:
+    ParentImage|endswith:
+      - '/artex'
+      - '\artex'
+      - '/artex.exe'
+      - '\artex.exe'
+  selection_invoke:
+    CommandLine|re: '(?i)(^|[\s"])(\./)?([^\s"]*[/\\])?artex(\.exe)?(\s|$)'
+  condition: selection_cmd or selection_process or selection_parent or selection_invoke
+falsepositives:
+  - Lab replay of published strings
+level: high

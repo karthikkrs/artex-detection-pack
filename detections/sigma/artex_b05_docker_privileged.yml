@@ -1,0 +1,65 @@
+title: Docker API discovery
+id: 8c1a0d2e-4b77-4f1a-9c3e-a7e1b05a0101
+name: artex_b05_enum
+status: experimental
+description: Docker API enumeration of version, info, containers, or images.
+author: ARTEX Detection Pack
+date: 2026-12-27
+tags:
+  - attack.discovery
+logsource:
+  category: application
+  product: docker
+detection:
+  enum:
+    cs-uri-stem:
+      - /version
+      - /info
+      - /containers/json
+      - /images/json
+  condition: enum
+level: low
+---
+title: Privileged host-mount container creation
+id: 8c1a0d2e-4b77-4f1a-9c3e-a7e1b05a0102
+name: artex_b05_create
+status: experimental
+description: Creation of a privileged container that mounts a host path.
+author: ARTEX Detection Pack
+date: 2026-12-27
+tags:
+  - attack.execution
+  - attack.t1610
+logsource:
+  category: application
+  product: docker
+detection:
+  create:
+    action: container_create
+    privileged: true
+    host_mount: true
+  condition: create
+level: high
+---
+title: Docker API discovery followed by privileged host-mount container
+id: 8c1a0d2e-4b77-4f1a-9c3e-a7e1b05a0005
+status: experimental
+description: Detects Docker API enumeration followed by creation of a privileged container that mounts a host path.
+author: ARTEX Detection Pack
+date: 2026-12-27
+references:
+  - https://jamesbrine.com.au/intel/artex/
+tags:
+  - attack.execution
+  - attack.t1610
+correlation:
+  type: temporal_ordered
+  rules:
+    - artex_b05_enum
+    - artex_b05_create
+  group-by:
+    - c-ip
+  timespan: 1h
+falsepositives:
+  - Administrators creating privileged debug containers
+level: critical

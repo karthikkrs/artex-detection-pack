@@ -1,0 +1,12 @@
+// ARTEX-B05: Docker API enumeration then privileged host-mount container.
+// Requires Docker API or daemon logs ingested into a custom table or CommonSecurityLog.
+let enum = CommonSecurityLog
+    | where RequestURL in ("/version", "/info", "/containers/json", "/images/json")
+    | project EnumTime=TimeGenerated, Src=tostring(SourceIP);
+let create = CommonSecurityLog
+    | where RequestURL has "/containers/create"
+    | where AdditionalExtensions has "Privileged" and AdditionalExtensions has_any ("/:/", "host_mount", "Binds")
+    | project CreateTime=TimeGenerated, Src=tostring(SourceIP), Detail=AdditionalExtensions;
+enum
+| join kind=inner create on Src
+| where CreateTime between (EnumTime .. EnumTime + 1h)

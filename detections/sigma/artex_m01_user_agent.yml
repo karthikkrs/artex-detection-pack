@@ -1,0 +1,26 @@
+title: ARTEX or fork User-Agent marker
+id: 8c1a0d2e-4b77-4f1a-9c3e-a7e1b01a0101
+status: experimental
+description: >
+  Supplementary marker rule for published ARTEX and fork User-Agents. A miss
+  does not clear a host. Exclude artex-detector research scanners.
+author: ARTEX Detection Pack
+date: 2026-12-27
+references:
+  - https://jamesbrine.com.au/intel/artex/
+  - https://threatlandscape.io/blog/artex-fingerprint-intent-id-detection-december-2026
+  - https://github.com/BaaRai/ARTEX
+tags:
+  - attack.reconnaissance
+logsource:
+  category: proxy
+detection:
+  selection:
+    c-useragent|re: '(?i)(artex-i[0-9]+|artex-fc-http/|artex-chain-dial/|artex-recon|artex-update-check|ARTEX-Assessment/|ARTEX-worker/|artex/1\.0|artx/1\.0|compatible; artx|ArtexFleet-Recon/|ArtexProbe|artex-enrich/|scopeweaver-enrich/|(?:^|[^A-Za-z0-9])norma/[0-9]|artex-agent/|ARTEX/[0-9]|artex/[0-9])'
+  filter_research:
+    c-useragent|contains: 'artex-detector'
+  condition: selection and not filter_research
+falsepositives:
+  - Authorized assessments that opted in to ARTEX-Assessment/1.0
+  - Lab replay of published markers
+level: high

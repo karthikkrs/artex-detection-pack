@@ -1,0 +1,6 @@
+# SYNTHETIC sample. Not a real capture.
+#Software: Microsoft Internet Information Services 10.0
+#Version: 1.0
+#Date: 2026-12-22 12:00:00
+#Fields: date time s-ip cs-method cs-uri-stem cs-uri-query s-port cs-username c-ip cs(User-Agent) sc-status
+2026-12-22 12:00:00 192.0.2.10 GET / - 443 - 198.51.100.12 ARTEX-Assessment/1.0+(engagement=FS-17) 200

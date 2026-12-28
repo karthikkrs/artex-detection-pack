@@ -1,0 +1,7 @@
+``` ARTEX-B09: sequential numbered query scan. At least 6 distinct numbered query values in 10 minutes. ```
+sourcetype=access_combined OR index=proxy
+| eval client=if(src="127.0.0.1" OR src="::1", src."|".http_user_agent, src)
+| where match(uri_query, "(?i)(^|&)(q|query|id|search)=[A-Za-z][A-Za-z_-]*[0-9]+") OR match(uri_path, "(?i)[?&](q|query|id|search)=[A-Za-z][A-Za-z_-]*[0-9]+")
+| bin _time span=10m
+| stats count as requests dc(uri_query) as values dc(uri_path) as paths by client _time
+| where requests>=6 AND (values>=6 OR paths>=6)

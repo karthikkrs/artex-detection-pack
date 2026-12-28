@@ -1,0 +1,2 @@
+# SYNTHETIC versioned ARTEX User-Agent.
+192.0.2.50 - - [10/Dec/2026:10:00:00 +0000] "GET / HTTP/1.1" 200 20 "-" "Mozilla/5.0 (compatible; ARTEX/2.1)"

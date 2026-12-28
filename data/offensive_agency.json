@@ -1,0 +1,39 @@
+{
+  "api": "https://www.offensive.agency/api",
+  "attribution": "offensive.agency, data by ONYPHE",
+  "credit": "Data by ONYPHE (https://www.onyphe.io), published by offensive.agency. Free to use, please credit both.",
+  "domains_total": 7121,
+  "etags": {
+    "domains": "\"13959d9ca42ae464bf98\"",
+    "hosts": "\"ae8604bc7b022a3609bc\"",
+    "rules": null,
+    "status": "\"c07dc69817aa490aa9af\""
+  },
+  "hosts_total": 25696,
+  "imported_at": "2026-12-28T00:38:21+00:00",
+  "last_collection": "2026-12-28T00:04:57+00:00",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "lookup_used": false,
+  "note": "A listed IP or domain is exposed agent infrastructure. It can belong to a researcher, an authorized red team, or an attacker. A match is context, not proof of an attack.",
+  "privacy": "Feeds are downloaded and matched locally. Log IPs and domains are never sent to offensive.agency.",
+  "ref_day": "2026-12-27",
+  "refresh": {
+    "domains": "downloaded",
+    "hosts": "downloaded",
+    "rules": "downloaded",
+    "status": "updated"
+  },
+  "sigma_count": 429,
+  "sigma_counts": {
+    "adjusted": 7,
+    "artex_family": 61,
+    "disabled": 15,
+    "executable": 332,
+    "imported": 429,
+    "other_framework": 368,
+    "unsupported": 82
+  },
+  "source": "offensive.agency",
+  "source_url": "https://www.offensive.agency"
+}

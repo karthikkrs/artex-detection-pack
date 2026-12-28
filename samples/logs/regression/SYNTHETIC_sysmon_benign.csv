@@ -1,0 +1,4 @@
+UtcTime,EventID,Computer,User,Image,CommandLine,ParentImage
+2026-11-20T10:00:00Z,1,admin-01,netadmin,/usr/bin/nmap,nmap -sn 192.0.2.0/24,/bin/bash
+2026-11-20T12:00:00Z,1,dev-laptop,dev,/usr/bin/firefox,firefox https://example.invalid/artex-global,/usr/bin/gnome-shell
+2026-11-20T12:06:00Z,1,dev-laptop,dev,/usr/bin/bash,bash -c 'make test',/usr/local/bin/artexport

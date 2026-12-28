@@ -1,0 +1,26 @@
+// ARTEX-B02: suspicious recon, then credential use, then persistence within 24 hours.
+// Ordinary HTTP 200s are not recon. Stages join on source IP when present, otherwise host and user.
+// Not executed in live Sentinel for this pack.
+let lookback = 24h;
+let probeNamed = @"(?i)(zz_artx_bogus_|artx-bogus-|__artex_nonexistent_|zzz-nonexistent-|this-page-does-not-exist-|/[a-z0-9_-]*bogus[a-z0-9_.-]*)";
+let probeSensitive = @"(?i)(^|/)(admin|administrator|wp-admin|wp-login|phpmyadmin|actuator|server-status|\.git|\.env|manager/html)(/|$)";
+let secretPath = @"(?i)(^|/)(\.env(\.[^/\s]+)?|credentials(\.json)?|wp-config\.php|\.git(/.*)?|id_rsa|aws/credentials|appsettings\.json|web\.config)(/|$|\?)";
+let recon = W3CIISLog
+    | where TimeGenerated > ago(lookback)
+    | where csUriStem matches regex probeNamed or csUriStem matches regex secretPath or (csUriStem matches regex probeSensitive and scStatus == 404)
+    | extend Actor = tostring(cIP)
+    | project ReconTime=TimeGenerated, Actor, Host=tostring(sComputerName), User=tostring(csUserName);
+let cred = SecurityEvent
+    | where TimeGenerated > ago(lookback) and EventID == 4624
+    | extend Actor = iff(isnotempty(IpAddress), tostring(IpAddress), strcat(Computer, "|", Account))
+    | project CredTime=TimeGenerated, Actor, Host=tostring(Computer), User=Account, Src=tostring(IpAddress);
+let persist = SecurityEvent
+    | where TimeGenerated > ago(lookback) and EventID in (4698, 4720, 7045)
+    | extend Actor = strcat(Computer, "|", Account)
+    | project PersistTime=TimeGenerated, Actor, Host=tostring(Computer), User=Account;
+recon
+| join kind=inner cred on Actor
+| where CredTime between (ReconTime .. ReconTime + lookback)
+| join kind=inner persist on $left.Host == $right.Host and $left.User == $right.User
+| where PersistTime between (CredTime .. ReconTime + lookback)
+| project ReconTime, CredTime, PersistTime, Actor, Host, User

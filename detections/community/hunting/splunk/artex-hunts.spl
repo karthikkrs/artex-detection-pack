@@ -1,0 +1,302 @@
+``` Imported from dale-sapalonah/artex-threat-intel Source: https://github.com/dale-sapalonah/artex-threat-intel/blob/2af389fe1593f3e270abb12e34e2a531cd8a032f/hunting/splunk/artex-hunts.spl Collection license: CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ File license: CC BY 4.0 Changes: attribution header added; detection content otherwise unchanged. ```
+``` ARTEX hunting pack for Splunk (TLP:CLEAR)
+   PRIORITY: ARTEX is automation over well-known tools, not an implant with its own signature. Run the behavioural hunts first; see intel/how-to-detect-artex.md.
+    Lookback: start at 2026-08-01 (earliest malicious ARTEX use reported by GTIG/FBI).
+    Field names follow CIM where possible. Adjust index/sourcetype macros to your environment.
+    IOC lookups: upload iocs/blocklists/*.txt as lookups, or use the CSV:
+      | inputlookup artex_iocs.csv   (iocs/iocs.csv, fields: indicator,type,actor,context,confidence,sources)
+```
+
+``` ===== H01: Any traffic to or from ARTEX IOC IPs (FBI, Microsoft, CrowdStrike, Sophos, SentinelOne) ===== ```
+| tstats summariesonly=false count min(_time) as first max(_time) as last values(All_Traffic.dest_port) as ports
+    from datamodel=Network_Traffic by All_Traffic.src All_Traffic.dest
+| rename All_Traffic.* as *
+| lookup artex_iocs.csv indicator as src OUTPUT actor as src_actor context as src_ctx
+| lookup artex_iocs.csv indicator as dest OUTPUT actor as dest_actor context as dest_ctx
+| where isnotnull(src_actor) OR isnotnull(dest_actor)
+| convert ctime(first) ctime(last)
+
+``` ===== H02: ARTEX / agent user-agents hitting web servers ===== ```
+index=* (sourcetype=access_combined OR sourcetype=iis OR sourcetype=aws:elb:accesslogs OR sourcetype=azure:waf* OR sourcetype=cloudflare*)
+    (http_user_agent="*artex*" OR http_user_agent="*ARTeX*" OR http_user_agent="norma/*" OR http_user_agent="ReconProbe/*" OR http_user_agent="*spa-api-recon*" OR http_user_agent="artx/*" OR http_user_agent="artx-*probe*" OR useragent="*artex*" OR cs_User_Agent="*artex*")
+| eval ua=coalesce(http_user_agent, useragent, cs_User_Agent)
+| stats count min(_time) as first max(_time) as last dc(uri_path) as distinct_paths values(status) as statuses by src_ip ua dest
+| convert ctime(first) ctime(last)
+| sort - count
+
+``` ===== H03: Machine-speed web bursts with high error rate (behavioural, framework-agnostic) =====
+    >= 60 requests in 30 s from one source with >= 50 % 4xx/5xx and many distinct paths. Tune thresholds. ```
+| tstats summariesonly=false count from datamodel=Web by _time span=30s Web.src Web.dest Web.status Web.uri_path
+| rename Web.* as *
+| eval err=if(status>=400,1,0)
+| stats sum(count) as reqs sum(eval(err*count)) as errs dc(uri_path) as paths by _time src dest
+| eval err_rate=round(errs/reqs*100,1)
+| where reqs>=60 AND err_rate>=50 AND paths>=30
+| sort - reqs
+
+``` ===== H04: Web server or database process spawning shell / downloader ===== ```
+| tstats summariesonly=false count min(_time) as first values(Processes.process) as cmd
+    from datamodel=Endpoint.Processes
+    where Processes.parent_process_name IN ("w3wp.exe","sqlservr.exe","tomcat*.exe","java.exe","httpd.exe","nginx.exe","php-cgi.exe","mysqld.exe","php-fpm*","node.exe")
+      Processes.process_name IN ("cmd.exe","powershell.exe","pwsh.exe","curl.exe","certutil.exe","bitsadmin.exe","whoami.exe","sh","bash","curl","wget","nc","ncat")
+    by Processes.dest Processes.user Processes.parent_process_name Processes.process_name
+| rename Processes.* as *
+| convert ctime(first)
+
+``` ===== H05: ARTEX marker strings and paths in command lines / file writes ===== ```
+| tstats summariesonly=false count min(_time) as first values(Processes.process) as cmd
+    from datamodel=Endpoint.Processes
+    where (Processes.process="*==EC2==*" OR Processes.process="*==WEBCONFIG==*" OR Processes.process="*OKQUOTED*" OR Processes.process="*OKENC*"
+        OR Processes.process="*artex-probe*" OR Processes.process="*artx5v*" OR Processes.process="*\\artx_*" OR Processes.process="*ArtexProbe*"
+        OR Processes.process="*/app/artex*" OR Processes.process="*artex-exec-wrap*")
+    by Processes.dest Processes.user Processes.parent_process_name Processes.process_name
+| rename Processes.* as *
+
+| tstats summariesonly=false count min(_time) as first from datamodel=Endpoint.Filesystem
+    where (Filesystem.file_name="artex-probe-*" OR Filesystem.file_name IN ("cl1217.jsp","f1219a.jsp","z1219.jsp","graphics-hook-filter64.dll","graphics-hook_config.bin")
+        OR Filesystem.file_path="*\\ProgramData\\artx5v\\*" OR Filesystem.file_path="*\\Windows\\Temp\\artx_*" OR Filesystem.file_path="*\\Users\\Public\\artx*" OR Filesystem.file_path="/tmp/zz*.jsp")
+    by Filesystem.dest Filesystem.file_path Filesystem.file_name Filesystem.process_name
+| rename Filesystem.* as *
+
+``` ===== H06: Known ARTEX-campaign file hashes ===== ```
+| tstats summariesonly=false count min(_time) as first from datamodel=Endpoint.Processes
+    where Processes.process_hash IN ("*49fe70419fd19b81ca8d730a6ef7c1ec71b681d60b390761070d42686c7d2068*","*3fb5a9fb3e2cb1d6208966bd4e55d10282d19c7250d827efa560463d60a12ee4*","*364251838edfcf5ef1107fa692da3c5bd9a540482449f645992830134bf807ab*","*d5070f52262effe216b840711343bff8f2787f39208d887d8dfd9c673f8d1573*","*527b66e91b4b7d382fadffc6127e07b0c0543ef1c2d18ac0f16dfde9da8934d5*")
+    by Processes.dest Processes.process_path Processes.process_hash
+| rename Processes.* as *
+
+``` ===== H07: Masquerading svchost.exe / msdtc.exe outside System32 ===== ```
+| tstats summariesonly=false count min(_time) as first from datamodel=Endpoint.Processes
+    where Processes.process_name IN ("svchost.exe","msdtc.exe") NOT Processes.process_path IN ("C:\\Windows\\System32\\*","C:\\Windows\\SysWOW64\\*","C:\\Windows\\WinSxS\\*")
+    by Processes.dest Processes.process_path Processes.parent_process_name Processes.process_hash
+| rename Processes.* as *
+
+``` ===== H08: Password-spray burst (Entra ID / O365 via Splunk Add-on for Microsoft Cloud Services) =====
+    Microsoft saw up to 2,900 failed sign-ins a minute from Storm-0940. ```
+index=* sourcetype IN ("azure:aad:signin","o365:management:activity") (status.errorCode!=0 OR ResultStatus="Failed" OR Operation="UserLoginFailed")
+| eval ip=coalesce(ipAddress, ClientIP, src_ip), user=coalesce(userPrincipalName, UserId, user)
+| bin _time span=1m
+| stats count as fails dc(user) as users by _time ip
+| where fails>=50 AND users>=10
+| lookup artex_iocs.csv indicator as ip OUTPUT actor
+| sort - fails
+
+``` ===== H09: SQL Server Agent failed jobs named zz* (Huntress) ===== ```
+index=* (sourcetype="WinEventLog:Application" OR sourcetype="XmlWinEventLog:Application") EventCode=208 SourceName="*SQLSERVERAGENT*" "zz201_"
+| stats count min(_time) as first values(Message) as msg by host
+| convert ctime(first)
+
+``` ===== H10: Server-tier egress to webhook.site, OOB DNS, LLM APIs and resellers ===== ```
+| tstats summariesonly=false count min(_time) as first from datamodel=Network_Resolution
+    where (DNS.query="*webhook.site" OR DNS.query="*.dnslog.cn" OR DNS.query="*.oast.*" OR DNS.query="*.interact.sh" OR DNS.query="*xcai.pro"
+        OR DNS.query IN ("api.deepseek.com","open.bigmodel.cn","api.x.ai","api.anthropic.com","api.openai.com","api.db-ip.com"))
+    by DNS.src DNS.query
+| rename DNS.* as *
+``` Filter src to your server subnets: | search src IN (10.10.*, ...) ```
+
+``` ===== H35: Server lookups of wildcard DNS and Interactsh names (JPCERT/CC 14 Dec 2026) ===== ```
+``` JPCERT/CC found Interactsh and wildcard DNS (such as sslip.io) on agent servers and their proxies. Developers use both, so filter src to web and database servers. ```
+| tstats summariesonly=false count min(_time) as first max(_time) as last from datamodel=Network_Resolution
+    where (DNS.query="*.sslip.io" OR DNS.query="*.nip.io" OR DNS.query="*.interact.sh" OR DNS.query="*.oast.pro" OR DNS.query="*.oast.live"
+        OR DNS.query="*.oast.site" OR DNS.query="*.oast.online" OR DNS.query="*.oast.fun" OR DNS.query="*.oast.me")
+    by DNS.src DNS.query
+| rename DNS.* as *
+| stats sum(count) as lookups dc(query) as names values(query) as queries min(first) as first max(last) as last by src
+| convert ctime(first) ctime(last)
+| sort first
+
+``` ===== H11: AWS permission-check burst (GTIG: 27 checks in 23 s) ===== ```
+index=* sourcetype="aws:cloudtrail" (eventName IN ("GetCallerIdentity","SimulatePrincipalPolicy","ListAttachedUserPolicies","GetAccountAuthorizationDetails") OR errorCode IN ("AccessDenied","UnauthorizedOperation","Client.UnauthorizedOperation") OR requestParameters.dryRun="true")
+| bin _time span=30s
+| stats count dc(eventName) as apis dc(eventSource) as services values(eventName) as calls by _time userIdentity.arn sourceIPAddress userAgent
+| where count>=20 AND apis>=8
+| sort - count
+
+``` ===== H12: Exposed ARTEX console on your estate (web response / scanner data) ===== ```
+index=* ("ARTEX — Autonomous Penetration Testing Console" OR "artex-update-check" OR "X-Keenable-Title")
+| stats count min(_time) as first by host src dest sourcetype
+
+``` ===== H13: CloudWatch FilterLogEvents sweep with limit=1000 (Datadog Security Labs) ===== ```
+index=* sourcetype="aws:cloudtrail" eventName="FilterLogEvents"
+| bin _time span=10m
+| stats count values(requestParameters.filterPattern) as patterns values(requestParameters.limit) as limits by _time userIdentity.arn sourceIPAddress
+| where count>=20
+
+``` ===== H14: Cognito self-signup followed by credential exchange and discovery (Datadog) ===== ```
+index=* sourcetype="aws:cloudtrail" (eventName IN ("SignUp","InitiateAuth","GetId","GetCredentialsForIdentity") OR (userIdentity.type="AssumedRole" userIdentity.arn="*CognitoIdentityCredentials*" eventName IN ("ListBuckets","ListSecrets","DescribeParameters","ListFunctions20150331")))
+| stats count values(eventName) as events min(_time) as first max(_time) as last by sourceIPAddress
+| where mvcount(events)>=3
+| convert ctime(first) ctime(last)
+
+``` ===== H15: ARTEX placeholder probe paths and keys (Wiz, Datadog, Unit 42) ===== ```
+index=* ("zzz-nonexistent-xyz123" OR "zzz_nonexistent_abc.txt" OR "Notexist-xyz" OR "artex-hqheizfk.invalid" OR "%ARTEX_PROBE_UNSET%" OR "deadbeefdeadbeefdeadbeef12")
+| stats count min(_time) as first by sourcetype src_ip host
+| convert ctime(first)
+
+``` ===== H29: DEUTZ SerDia updater supply chain, zz9911 payloads and collector (Microsoft 14 Dec 2026; AOF potentially ARTEX-derived) ===== ```
+index=* (TERM(zz9911probe) OR "zz9911_beacon.vbs" OR "zz9911.ps1" OR "zz9911gpo.vbs" OR "zzd32.dll" OR "zzd64.dll" OR "/zz9911b/" OR "/zz9977b/" OR "zz_$COMPUTERNAME_$USERNAME" OR "zzd_ran.txt"
+    OR "b09ff6356f3c540ab735e25eeae925b02e5ca8acc0e63ac80ab709d6f886d3fb" OR "0e178997831f78d6765ca7b4605e5902e7ffd5a23acae315513f52595eaa1470" OR "65faa114fc52ef8ebd0c789f93747e867ec035355cadb6144bbe05c472876715" OR "9585ccea8cdd4782e9a54e549a7b484f5cf9f4e87bf65f9a9e66bf9834481d38")
+    earliest="12/01/2026:00:00:00"
+| stats count min(_time) as first max(_time) as last values(sourcetype) as sourcetypes by host
+| convert ctime(first) ctime(last)
+``` Full hash list: iocs/blocklists/hashes.txt. deutz-diagnose.de alone is not malicious (legitimate update service): look for POSTs to /zz9911b/c.php in proxy logs. ```
+
+``` ===== H30: ARTEX canary values and self-describing user agents (Unit 42 30 Oct 2026) ===== ```
+index=* ("zz_no_such_user_9f3a" OR "zzq.nonexistent9x7" OR "precheck.not-a-user@example.invalid" OR "zzzrandom12345" OR "nonexistent-i3185" OR "zz-no-such-key-1a2b3c.html" OR "security-testing; authorized" OR "recon-audit" OR "illegal_redirect_uri_enhanced" OR "Basic realm=\"ARTEX\"")
+    earliest="09/01/2026:00:00:00"
+| stats count min(_time) as first values(sourcetype) as sourcetypes by src_ip host
+| convert ctime(first)
+
+``` ===== H25: NemesIIS (CVE-2026-142748) markers and payload staging under w3wp.exe (Sophos, 9-10 Dec 2026). ARTEX is one of several exploiters. Run from 2026-12-08 ===== ```
+| tstats summariesonly=false count min(_time) as first max(_time) as last values(Processes.process) as cmd from datamodel=Endpoint.Processes
+    where Processes.parent_process_name="w3wp.exe"
+    (Processes.process="*NEMESIIS*" OR (Processes.process_name IN ("certutil.exe","curl.exe") Processes.process="*.exe*") OR Processes.process_name IN ("iis2.exe","finalnimagent.exe"))
+    by Processes.dest Processes.process_name
+| convert ctime(first) ctime(last)
+
+``` ===== H16: Azure Run Command against servers (Mizan Chain lab) ===== ```
+index=* sourcetype="azure:monitor:activity" operationName.value="Microsoft.Compute/virtualMachines/runCommand/action"
+| stats count min(_time) as first by caller callerIpAddress resourceId
+
+``` ===== H17: App Gateway WAF login brute force logged but not blocked (Mizan Chain lab) ===== ```
+index=* sourcetype="azure:monitor:resource" category="ApplicationGatewayAccessLog"
+| eval uri=coalesce('properties.requestUri', requestUri_s), ip=coalesce('properties.clientIP', clientIP_s), status=coalesce('properties.httpStatus', httpStatus_d)
+| search uri IN ("*login*","*signin*","*auth*","*admin*","*token*")
+| bin _time span=1m
+| stats count as reqs count(eval(status IN (401,403,429) OR status>=500)) as fails values(uri) as uris by ip _time
+| where reqs>=100
+
+``` ===== H18: DCSync attempt by a non-machine account, then ESC1-style certificate within 3 h (Mizan Chain lab) ===== ```
+index=* sourcetype IN ("WinEventLog:Security","XmlWinEventLog:Security") ((EventCode=4662 (Properties="*1131f6aa-9c07-11d1-f79f-00c04fc2dcd2*" OR Properties="*1131f6ad-9c07-11d1-f79f-00c04fc2dcd2*" OR Properties="*89e95b76-444d-4c62-991a-0facbeda640c*") NOT Account_Name="*$") OR EventCode=4887)
+| eval acct=lower(mvindex(split(coalesce(Requester, Account_Name), "\\"), -1))
+| eval dcsync=if(EventCode=4662, _time, null()), cert=if(EventCode=4887, _time, null())
+| stats min(dcsync) as dcsync_time min(cert) as cert_time values(Subject) as cert_subject by acct
+| where isnotnull(dcsync_time) AND isnotnull(cert_time) AND cert_time>=dcsync_time AND cert_time-dcsync_time<=10800
+| eval minutes_to_pivot=round((cert_time-dcsync_time)/60)
+
+``` ===== H19: Bulk reads from a hidden (non-default $) share (Mizan Chain lab) ===== ```
+index=* sourcetype IN ("WinEventLog:Security","XmlWinEventLog:Security") EventCode=5145 Share_Name="*$" NOT Share_Name IN ("*\\ADMIN$","*\\IPC$","*\\C$","*\\D$","*\\print$")
+| bin _time span=10m
+| stats dc(Relative_Target_Name) as files values(Relative_Target_Name) as sample by Account_Name Source_Address Share_Name host _time
+| where files>=25
+
+``` ===== H20: Mass account lockouts in a short window (CrowdStrike 10 Dec: 129 of 135 accounts locked in 11 min) ===== ```
+index=* ((sourcetype IN ("WinEventLog:Security","XmlWinEventLog:Security") EventCode=4740) OR (sourcetype="azure:aad:signin" properties.status.errorCode=50053))
+| eval acct=coalesce(TargetUserName, Account_Name, 'properties.userPrincipalName')
+| bin _time span=15m
+| stats dc(acct) as locked values(acct) as sample by sourcetype _time
+| where locked>=10
+
+``` ===== H21: edge.exe (not msedge.exe) talking to Graph or OneDrive, Graphode (CrowdStrike 10 Dec) ===== ```
+index=* sourcetype="XmlWinEventLog:Microsoft-Windows-Sysmon/Operational" EventCode IN (3,22) (Image="*\\edge.exe")
+  (DestinationHostname IN ("*graph.microsoft.com","*onedrive.live.com","*api.onedrive.com","*1drv.ms","*1drv.com","*.sharepoint.com") OR QueryName IN ("*graph.microsoft.com","*onedrive.live.com","*api.onedrive.com","*1drv.ms","*1drv.com","*.sharepoint.com"))
+| stats count min(_time) as first values(DestinationHostname) as dest values(QueryName) as dns by host Image User
+| convert ctime(first)
+
+``` ===== H22: VAPOR PANDA loader DLLs and Pressgang masquerade (CrowdStrike 10 Dec) ===== ```
+index=* ((sourcetype="XmlWinEventLog:Microsoft-Windows-Sysmon/Operational" EventCode=7 (ImageLoaded="*\\acrobat_compat.dll" OR (Image="*\\jcef_helper.exe" ImageLoaded="*\\libcef.dll" NOT Image="*\\JetBrains\\*")))
+  OR (sourcetype IN ("linux:audit","sysmon:linux","Syslog:Linux-Sysmon/Operational") CommandLine="systemd --user" NOT Image IN ("/usr/lib/systemd/systemd","/lib/systemd/systemd","/usr/bin/systemd","/bin/systemd")))
+| stats count min(_time) as first values(ImageLoaded) as dll values(Image) as image by host sourcetype
+| convert ctime(first)
+
+``` ===== H23: Think-then-act request cadence (Unit 42: 1-14 requests ~1 s apart, then 25-31 s pause) ===== ```
+index=* sourcetype IN ("access_combined","iis","ms:iis:auto","nginx:plus:kv","aws:elb:accesslogs") earliest=-7d
+| eval src=coalesce(src_ip, clientip, c_ip, client_ip)
+| sort 0 src _time
+| streamstats current=f last(_time) as prev_time by src
+| eval gap=_time-prev_time
+| stats count as reqs count(eval(gap<=2)) as fast count(eval(gap>=25 AND gap<=31)) as pauses by src
+| where reqs>=50 AND pauses>=5 AND fast/reqs>=0.6
+| sort - pauses
+
+``` ===== H31: Is your exposed LLM server working for ARTEX? Agent prompts in Ollama or LLM gateway logs (Unit 42 21 Dec) ===== ```
+``` ARTEX operators add other people's open LLM servers to their backend pool. They list the models, send a fixed health check, then real agent prompts. Needs request-body logging on the LLM server, gateway or reverse proxy. "ARTEX_UA" is the strong signal; the health checks alone are weak. ```
+index=* earliest="10/01/2026:00:00:00" ("ARTEX_UA" OR "Reply with exactly: OK" OR "Reply with exactly the word: PONG")
+| eval signal=case(like(_raw,"%ARTEX_UA%"),"ARTEX agent prompt", true(),"backend health check")
+| eval src=coalesce(src_ip, clientip, c_ip, client_ip, src)
+| stats count min(_time) as first max(_time) as last values(signal) as signals by src host sourcetype
+| convert ctime(first) ctime(last)
+| sort - signals
+
+``` ===== H32: ARTEX task-specific scanner user agents and ARTEX-prefixed files (Arctic Wolf 2 Dec) ===== ```
+index=* earliest="08/01/2026:00:00:00" ("artex-sni-scan" OR "PterodactylScan/" OR "c211-readonly-fp" OR "c211-gitprobe" OR "c211-sweep" OR "EdgeFinger/" OR "HTTPS-Evidence-Collector/" OR "origin-probe-80/" OR "cloud-bucket-osint/" OR "ARTEX_PROBE_UNSET" OR "artex_p2.aspx" OR "artex_sh.aspx" OR "artex_t.aspx" OR "artex_*.b64")
+| eval src=coalesce(src_ip, clientip, c_ip, client_ip, src)
+| stats count min(_time) as first max(_time) as last values(sourcetype) as sourcetypes by src host
+| convert ctime(first) ctime(last)
+
+``` ===== H24: ARTEX "echo artex-<n>" marker and w3wp.exe secret hunting, NemesIIS / CVE-2026-142748 (Microsoft 11 Dec) ===== ```
+index=* sourcetype="XmlWinEventLog:Microsoft-Windows-Sysmon/Operational" EventCode=1 earliest=-30d
+  (ParentImage="*\\w3wp.exe" OR CommandLine="*echo artex-*")
+| eval hit=case(match(CommandLine,"(?i)echo\s+artex-\d+"),"artex marker",
+    match(CommandLine,"(?i)machineKey|validationKey|decryptionKey"),"machineKey search",
+    match(CommandLine,"(?i)VAULT_ADDR|VAULT_TOKEN|hashicorp"),"Vault reference search",
+    match(CommandLine,"(?i)connectionString"),"connection string search",
+    match(CommandLine,"(?i)(localhost|127\.0\.0\.1):40342|169\.254\.169\.254"),"Azure Arc / IMDS endpoint",
+    match(CommandLine,"(?i)PrintSpoofer|GodPotato"),"potato / spoofer tool",
+    match(CommandLine,"(?i)\\\\(IPC\$|NETLOGON|SYSVOL)"),"DC share access",
+    like(lower(Image),"%\\vbc.exe"),"ASP.NET compile")
+| where isnotnull(hit)
+| stats min(_time) as first values(hit) as hits dc(hit) as kinds values(CommandLine) as cmds by host
+| where kinds>=2 OR mvfind(hits,"artex marker")>=0
+| sort - kinds
+| convert ctime(first)
+
+``` ===== H26: "artex<n>@" throwaway email addresses in web, mail or identity logs (Unit 42 15 Dec: CL-CRI-1331 / Inception) ===== ```
+index=* earliest=2026-08-01T00:00:00 ("artex*@*" OR "artex*%40*")
+| regex _raw="(?i)\bartex\d+(@|%40)"
+| rex field=_raw "(?i)(?<artex_addr>\bartex\d+(?:@|%40)[A-Za-z0-9.\-]+)"
+| eval src=coalesce(src_ip, clientip, c_ip, client_ip, src)
+| stats count min(_time) as first max(_time) as last values(sourcetype) as sourcetypes values(src) as src by artex_addr
+| convert ctime(first) ctime(last)
+| sort first
+
+``` ===== H27: ARTEX names in AWS CloudTrail: resources, AssumeRole session names and user-agents (AWS, 18 Dec 2026) ===== ```
+index=* sourcetype="aws:cloudtrail" earliest=2026-08-01T00:00:00
+| eval rp=lower(coalesce('requestParameters', "")), arn=lower(coalesce('userIdentity.arn', "")), ua=lower(coalesce(userAgent, ""))
+| eval hit=case(match(rp, "\":\"/?art(e)?x"), "artex/artx resource name",
+                match(arn, ":assumed-role/[^/]+/art(e)?x"), "artex/artx role session name",
+                match(ua, "(^|[ /(])art(e)?x"), "artex/artx user-agent")
+| where isnotnull(hit)
+| stats count min(_time) as first max(_time) as last values(hit) as hits values(eventName) as events by recipientAccountId userIdentity.arn sourceIPAddress userAgent
+| convert ctime(first) ctime(last)
+| sort first
+
+``` ===== H28: Sophos X-Ops host artifacts: ARTX123 / MARKER123 markers and i<intentID>[variant]_<purpose>.<ext> tooling files ===== ```
+| tstats summariesonly=false count min(_time) as first values(Processes.parent_process_name) as parents
+    from datamodel=Endpoint.Processes where (Processes.process="*ARTX123*" OR Processes.process="*MARKER123*") by Processes.dest Processes.process
+| rename Processes.* as *
+| eval signal="verification marker"
+| append [| tstats summariesonly=false count min(_time) as first values(Filesystem.process_name) as parents
+    from datamodel=Endpoint.Filesystem where (Filesystem.file_path="*\\Windows\\Temp\\i*" OR Filesystem.file_path="*\\ProgramData\\i*" OR Filesystem.file_path="*\\Users\\Public\\i*" OR Filesystem.file_path="/tmp/i*") by Filesystem.dest Filesystem.file_name Filesystem.file_path
+    | rename Filesystem.* as *
+    | regex file_name="(?i)^i\d{3,6}[a-z0-9]{0,4}_[a-z0-9_\-]+\.(ps1|bat|cmd|exe|dll|sh|py|txt|json|aspx|jsp|php)$"
+    | eval signal="intent-ID file name"]
+| convert ctime(first)
+| sort first
+
+``` ===== H33: FleetAgent kit dropped by an ARTEX panel through NemesIIS (eSentire 10 Dec 2026) ===== ```
+index=* sourcetype="XmlWinEventLog:Microsoft-Windows-Sysmon/Operational" EventCode IN (1,3,7,11,22) earliest=2026-12-01T00:00:00
+  ("179.43.140.215" OR "179.43.175.22*" OR "WinWatchdog" OR "ARTEX-P5" OR "winsvc.exe" OR "winmm.dll"
+   OR "958313a5d79f9746dfc993f86b27f14a5b1afde8828c4ce6b1a250317eb2a93e" OR "64e12790ce9c2034a88f5ab07bbce5ff7f44a0709e06b908a52df239b0ab8cdb")
+| eval signal=case(match(_raw,"179\.43\.140\.215"),"ARTEX panel address",
+    match(_raw,"179\.43\.175\.22(\D|$)"),"FleetAgent C2 address",
+    match(_raw,"(?i)958313a5d79f9746|64e12790ce9c2034"),"FleetAgent kit hash",
+    match(_raw,"(?i)WinWatchdog|ARTEX-P5"),"persistence or stager marker",
+    match(_raw,"(?i)\\\\ProgramData\\\\winsvc\.exe"),"FleetAgent path",
+    match(coalesce(ImageLoaded,TargetFilename),"(?i)\\\\Windows\\\\Temp\\\\.*winmm\.dll$"),"WINMM.dll in Temp")
+| where isnotnull(signal)
+| stats min(_time) as first max(_time) as last values(signal) as signals values(CommandLine) as cmds values(TargetFilename) as files by host
+| convert ctime(first) ctime(last)
+| sort first
+
+``` ===== H34: Storm-3429 service principal sign-ins, and any IP failing against three or more apps (Microsoft 22 Dec 2026; AOF, ARTEX named only by Ivanti per press) =====
+    Needs Entra service principal sign-in logs. The IPs are commercial cloud addresses and rotate, so the multi-app failure signal matters more than the list.
+    Error codes: 7000215 wrong secret, 7000222 expired secret, 700016 app not found, 700027 bad certificate assertion. ```
+index=* sourcetype IN ("azure:aad:signin","azure:monitor:aad") earliest="12/17/2026:00:00:00" (servicePrincipalId=* OR properties.servicePrincipalId=*)
+| eval ip=coalesce(ipAddress, 'properties.ipAddress', callerIpAddress), app=coalesce(servicePrincipalName, 'properties.servicePrincipalName', servicePrincipalId, 'properties.servicePrincipalId'),
+    code=coalesce('status.errorCode', 'properties.status.errorCode', resultType)
+| eval listed=if(in(ip,"43.162.217.241","43.162.133.89","119.28.10.96","101.32.76.2","43.132.115.221","43.132.131.52","43.162.132.81","101.32.72.225","43.132.193.105","43.154.207.124","129.226.120.225","43.135.41.35","43.135.19.148","43.129.162.44","43.135.87.132","43.135.15.21","43.132.198.185","43.132.192.10","101.32.202.214","124.156.107.54","43.159.193.195","150.109.104.46","101.32.207.229","129.226.67.248"),1,0)
+| eval failed_app=if(in(code,"7000215","7000222","700016","700027"),app,null()), ok_app=if(code="0",app,null())
+| stats min(_time) as first max(_time) as last max(listed) as listed dc(failed_app) as failed_apps values(failed_app) as failed values(ok_app) as succeeded by ip
+| where listed=1 OR failed_apps>=3
+| convert ctime(first) ctime(last)
+| sort - listed failed_apps

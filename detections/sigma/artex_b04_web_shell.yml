@@ -1,0 +1,33 @@
+title: Web or database process spawned a shell and ran discovery
+id: 8c1a0d2e-4b77-4f1a-9c3e-a7e1b04a0004
+status: experimental
+description: Detects a web or database parent process launching a shell that runs discovery commands. A companion web rule covers script upload followed by a command request.
+author: ARTEX Detection Pack
+date: 2026-12-27
+tags:
+  - attack.execution
+  - attack.t1059
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_parent:
+    ParentImage|endswith:
+      - '\w3wp.exe'
+      - '\sqlservr.exe'
+      - '\php-cgi.exe'
+  selection_child:
+    Image|endswith:
+      - '\cmd.exe'
+      - '\powershell.exe'
+      - '\pwsh.exe'
+  selection_cmd:
+    CommandLine|contains:
+      - 'whoami'
+      - 'hostname'
+      - 'systeminfo'
+      - 'nltest'
+  condition: selection_parent and selection_child and selection_cmd
+falsepositives:
+  - Rare administrative wrappers
+level: critical

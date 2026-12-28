@@ -1,0 +1,27 @@
+// Supplementary ARTEX markers and decoy detections. Not executed in live Sentinel for this pack.
+
+// ARTEX-M01 User-Agent markers
+CommonSecurityLog
+| where RequestClientApplication matches regex @"(?i)(artex-i[0-9]+|artex-fc-http/|artex-chain-dial/|artex-recon|artex-update-check|ARTEX-Assessment/|ARTEX-worker/|artex/1\.0|artx/1\.0|compatible; artx|ArtexFleet-Recon/|ArtexProbe|artex-enrich/|scopeweaver-enrich/|(?:^|[^A-Za-z0-9])norma/[0-9]|artex-agent/|ARTEX/[0-9]|artex/[0-9])"
+| where RequestClientApplication !contains "artex-detector"
+
+// ARTEX-M02 host markers
+DeviceProcessEvents
+| where ProcessCommandLine has_any ("ARTEX_OK", "ARTEX_WRITE_OK", "zz_artex_verify", "websehll")
+    or FileName in~ ("artex", "artex.exe")
+    or InitiatingProcessFileName in~ ("artex", "artex.exe")
+    or ProcessCommandLine matches regex @"(?i)(^|[\s\"'])(\./)?([^\s\"']*[/\\])?artex(\.exe)?(\s|$)"
+
+// ARTEX-D01 decoy credential
+SigninLogs
+| where UserPrincipalName in ("decoy.backup.admin", "svc-decoy-sql")
+
+// ARTEX-D02 decoy file
+DeviceFileEvents
+| where FolderPath has "/var/decoy/" or (FileName in ("credentials.json") and FolderPath has "decoy")
+
+// ARTEX-B07 credential then role
+SigninLogs
+| where ResultType == 0
+| join kind=inner (AuditLogs | where OperationName has_any ("Add member to role", "Add service principal credentials")) on $left.UserPrincipalName == $right.InitiatedBy.user.userPrincipalName
+| where TimeGenerated1 between (TimeGenerated .. TimeGenerated + 1h)

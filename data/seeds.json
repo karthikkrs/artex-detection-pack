@@ -1,0 +1,37 @@
+{
+  "notes": "Known public lineage seeds. Autumn-27/ARTEX was taken down on 2026-10-08 and is expected to 404. Seeds are starting points, not a complete census.",
+  "seeds": [
+    {"full_name": "Autumn-27/ARTEX", "role": "original_expected_missing"},
+    {"full_name": "BaaRai/ARTEX", "role": "maintained_continuation"},
+    {"full_name": "RuoJi6/ARTEX", "role": "maintained_successor"},
+    {"full_name": "Hinln/ARTEX", "role": "v0.3.15_archive"},
+    {"full_name": "cskwork/scopeweaver", "role": "renamed_fork"},
+    {"full_name": "jiwoochris/artex-global", "role": "translation"},
+    {"full_name": "wpsec/ARTEX-Pro", "role": "maintained_fork"},
+    {"full_name": "sharenjun/ARTEX-main", "role": "maintained_fork"},
+    {"full_name": "RC-CHN/ARTEX", "role": "independent_line"},
+    {"full_name": "MoLeft/ARTEX", "role": "independent_line"},
+    {"full_name": "jaykwok/ARTEX", "role": "independent_line"},
+    {"full_name": "yes-chen/ARTEX", "role": "archive_copy"},
+    {"full_name": "acheong08/artex", "role": "mirror"},
+    {"full_name": "bookSiYi1412/ARTEX", "role": "mirror"},
+    {"full_name": "Core-RCE/ARTEX-original-version", "role": "archive_copy"}
+  ],
+  "search_queries": [
+    "ARTEX in:name",
+    "topic:artex",
+    "scopeweaver in:name",
+    "ARTEX penetration testing in:description"
+  ],
+  "priority_files": [
+    "go.mod",
+    "README.md",
+    "CHANGELOG.md",
+    "docker-compose.yml",
+    "Dockerfile",
+    ".env.example",
+    "server/update_check.go",
+    "config/task_user_agents.go",
+    "docs/scanner-user-agent.md"
+  ]
+}

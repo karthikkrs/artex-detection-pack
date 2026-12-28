@@ -1,0 +1,7 @@
+``` ARTEX-B03: machine-speed HTTP burst with high error rate.
+    127.0.0.1 and ::1 are shared proxy addresses. Do not group different clients on those addresses alone. ```
+sourcetype=access_combined OR index=proxy
+| eval client=if(src="127.0.0.1" OR src="::1", src."|".http_user_agent, src)
+| bin _time span=1m
+| stats count as requests count(eval(status>=400)) as errors dc(uri_path) as paths by client _time
+| where requests>=30 AND errors/requests>=0.4 AND paths>=10

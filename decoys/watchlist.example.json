@@ -1,0 +1,6 @@
+{
+  "notes": "Example decoy watchlist. Replace with values unique to your environment. These example identities are fictional.",
+  "users": ["decoy.backup.admin", "svc-decoy-sql"],
+  "credentials": ["AKIADECOYEXAMPLE01", "decoy-github-pat-example"],
+  "files": ["/var/decoy/credentials.json", "/opt/decoy/.env", "C:\\\\Decoy\\\\aws-keys.txt"]
+}

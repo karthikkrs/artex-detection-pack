@@ -1,0 +1,4 @@
+# SYNTHETIC sample. Not a real capture.
+203.0.113.10 - - [22/Dec/2026:10:00:00 +0000] "GET /zz_artx_bogus_8080/ HTTP/1.1" 404 12 "-" "artex-update-check"
+203.0.113.10 - - [22/Dec/2026:10:00:04 +0000] "GET /.env HTTP/1.1" 200 80 "-" "artex-update-check"
+203.0.113.10 - - [22/Dec/2026:10:00:05 +0000] "GET /api/health HTTP/1.1" 200 15 "-" "ARTEX-Assessment/1.0 (engagement=LAB-1)"

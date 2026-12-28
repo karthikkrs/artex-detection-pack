@@ -1,0 +1,10 @@
+// ARTEX-B06 secret sweep
+DeviceFileEvents
+| where FolderPath matches regex @"(?i)(\.env|credentials\.json|wp-config\.php|\.git(/|$)|id_rsa|aws[/\\]credentials|appsettings\.json|web\.config)"
+| summarize Kinds=dcount(FileName), Files=make_set(FolderPath) by DeviceName, bin(TimeGenerated, 15m)
+| where Kinds >= 3
+
+// ARTEX-B08 header mismatch
+CommonSecurityLog
+| where (RequestClientApplication startswith "Docker-Client/" and AdditionalExtensions has "zstd")
+   or (RequestClientApplication startswith "curl/" and AdditionalExtensions has "identity")

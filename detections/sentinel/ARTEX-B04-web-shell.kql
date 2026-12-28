@@ -1,0 +1,11 @@
+// ARTEX-B04: web or database process spawned a shell, or a script path was called with a command parameter.
+let processHits = DeviceProcessEvents
+| where InitiatingProcessFileName in~ ("w3wp.exe", "sqlservr.exe", "httpd", "nginx", "php-fpm", "java")
+| where FileName in~ ("cmd.exe", "powershell.exe", "pwsh.exe", "bash", "sh")
+| where ProcessCommandLine has_any ("whoami", "hostname", "id", "systeminfo", "nltest")
+| project TimeGenerated, Host=DeviceName, Detail=strcat(InitiatingProcessFileName, " -> ", FileName, " ", ProcessCommandLine);
+let webHits = W3CIISLog
+| where csUriStem matches regex @"(?i)\.(php|phtml|jsp|jspx|aspx|ashx|asp)$"
+| where csUriQuery matches regex @"(?i)(^|&)(cmd|command|c|exec|pass)="
+| project TimeGenerated, Host=tostring(cIP), Detail=strcat(csUriStem, "?", csUriQuery);
+union processHits, webHits

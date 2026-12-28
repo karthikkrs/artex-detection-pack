@@ -1,0 +1,9 @@
+``` ARTEX-B05: Docker API enumeration then privileged host-mount container. ```
+index=docker OR sourcetype=docker:api
+| eval stage=case(
+    uri_path IN ("/version","/info","/containers/json","/images/json"), "enum",
+    like(uri_path, "%/containers/create%") AND privileged=1 AND host_mount=1, "create",
+    true(), "other")
+| where stage!="other"
+| stats earliest(_time) as first latest(_time) as last values(stage) as stages by src
+| where mvcount(stages)=2 AND (last-first)<=3600

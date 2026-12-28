@@ -1,0 +1,45 @@
+title: HTTP request
+id: 8c1a0d2e-4b77-4f1a-9c3e-a7e1b03a0101
+name: artex_b03_http
+status: experimental
+description: Base rule for HTTP requests used by the burst correlation.
+author: ARTEX Detection Pack
+date: 2026-12-27
+tags:
+  - attack.reconnaissance
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-method|exists: true
+  condition: selection
+level: low
+---
+title: Machine-speed HTTP burst with high error rate
+id: 8c1a0d2e-4b77-4f1a-9c3e-a7e1b03a0003
+status: experimental
+description: >
+  Flags at least 30 HTTP requests from one source in one minute. The local
+  engine, KQL, and SPL also require at least 40 percent errors and at least 10
+  distinct paths. Apply those same thresholds in the SIEM after this correlation.
+  Minimum distinct paths: 10. Do not treat 127.0.0.1 or another shared proxy
+  address as one client. Group those rows by a trusted real client address, or
+  keep them separate by User-Agent when the real client was not recorded.
+author: ARTEX Detection Pack
+date: 2026-12-27
+tags:
+  - attack.reconnaissance
+  - attack.t1595.002
+correlation:
+  type: event_count
+  rules:
+    - artex_b03_http
+  group-by:
+    - c-ip
+  timespan: 1m
+  condition:
+    gte: 30
+falsepositives:
+  - Vulnerability scanners and content-discovery tools
+  - Broken clients retrying missing assets
+level: medium

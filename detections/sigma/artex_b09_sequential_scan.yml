@@ -1,0 +1,40 @@
+title: Sequential numbered query scan
+id: 8c1a0d2e-4b77-4f1a-9c3e-a7e1b09a0009
+name: artex_b09_sequential_scan
+status: experimental
+description: >
+  Flags at least 6 HTTP requests from one source in 10 minutes whose query
+  values are a letter prefix plus an increasing number, such as probe0 or slow0.
+  Repeated identical searches are not a sequence.
+author: ARTEX Detection Pack
+date: 2026-12-27
+tags:
+  - attack.reconnaissance
+  - attack.t1595
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-uri-query|re: '(?i)(^|&)(q|query|id|search)=[A-Za-z][A-Za-z_-]*[0-9]+'
+  condition: selection
+falsepositives:
+  - Application searches that happen to use numbered tokens
+  - Paged listings that use a letter prefix before the page number
+level: medium
+---
+title: Sequential numbered query scan count
+id: 8c1a0d2e-4b77-4f1a-9c3e-a7e1b09a0109
+status: experimental
+description: At least 6 numbered query requests from one source in 10 minutes.
+author: ARTEX Detection Pack
+date: 2026-12-27
+correlation:
+  type: event_count
+  rules:
+    - artex_b09_sequential_scan
+  group-by:
+    - c-ip
+  timespan: 10m
+  condition:
+    gte: 6
+level: medium

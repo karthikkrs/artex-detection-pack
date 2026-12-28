@@ -1,0 +1,7 @@
+# SYNTHETIC benign repeated browsing. Not a sequential numbered scan.
+192.0.2.10 - - [20/Dec/2026:12:15:09 +0000] "GET / HTTP/1.1" 200 67 "-" "Mozilla/5.0"
+192.0.2.10 - - [20/Dec/2026:12:15:09 +0000] "GET /search?q=annual+report HTTP/1.1" 200 58 "-" "Mozilla/5.0"
+192.0.2.10 - - [20/Dec/2026:12:15:10 +0000] "GET /uploads/logo.png HTTP/1.1" 404 9 "-" "Mozilla/5.0"
+192.0.2.10 - - [20/Dec/2026:12:15:11 +0000] "GET / HTTP/1.1" 200 67 "-" "Mozilla/5.0"
+192.0.2.10 - - [20/Dec/2026:12:15:11 +0000] "GET /search?q=annual+report HTTP/1.1" 200 58 "-" "Mozilla/5.0"
+192.0.2.10 - - [20/Dec/2026:12:15:12 +0000] "GET /uploads/logo.png HTTP/1.1" 404 9 "-" "Mozilla/5.0"

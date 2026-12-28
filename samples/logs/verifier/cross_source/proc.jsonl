@@ -1,0 +1,1 @@
+{"ts":"2026-12-23T01:10:00Z","event_type":"process","host":"app01","user":"deploy","action":"scheduled_task_create","command":"schtasks /create /tn upd /tr C:\\temp\\a.exe","process":"schtasks.exe"}

@@ -1,0 +1,6192 @@
+{
+  "attribution": "offensive.agency, data by ONYPHE",
+  "counts": {
+    "adjusted": 7,
+    "artex_family": 61,
+    "disabled": 15,
+    "executable": 332,
+    "imported": 429,
+    "other_framework": 368,
+    "unsupported": 82
+  },
+  "license": "CC BY 4.0",
+  "note": "Original Sigma YAML files are preserved. Disabled and adjusted rules are execution policy only.",
+  "rules": [
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "AIDA_1.yml",
+      "framework": "AIDA",
+      "id": "a58a03e4-27ce-5125-9c00-b2ed8af8e375",
+      "level": "high",
+      "logsource": {
+        "category": "process_creation",
+        "product": "linux"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "AIDA - Containers or images of the platform on a server"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "AIDA_2.yml",
+      "framework": "AIDA",
+      "id": "464fc016-d056-5628-924a-fe08f2d06aa6",
+      "level": "high",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "AIDA - Launcher, MCP server or host agent running"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "AIDA_3.yml",
+      "framework": "AIDA",
+      "id": "6adc7967-93e4-5a51-9a82-a361369f6cc5",
+      "level": "high",
+      "logsource": {
+        "category": "file_event"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "AIDA - Platform files created on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "AIDA_4.yml",
+      "framework": "AIDA",
+      "id": "73382164-6004-5642-85ce-32f734240d95",
+      "level": "low",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Disabled because the rule matches an ordinary browser or generic scanner User-Agent and would false-positive on benign traffic. Original YAML kept.",
+      "status": "disabled",
+      "title": "AIDA - Tooled reconnaissance in sequence on a web server"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "AIOPS_1.yml",
+      "framework": "AI-OPS",
+      "id": "d5f7df5f-be4e-549b-b9d1-37f1f4eb6d70",
+      "level": "low",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "AI-OPS - Tool started on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "AIRecon_1.yml",
+      "framework": "AIRecon",
+      "id": "38e68ba5-328a-591c-ab21-f18b5a810887",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Disabled because the rule matches an ordinary browser or generic scanner User-Agent and would false-positive on benign traffic. Original YAML kept.",
+      "status": "disabled",
+      "title": "AIRecon - Truncated User-Agent in web logs"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "AIVAPT_1.yml",
+      "framework": "AI-VAPT",
+      "id": "83caff58-c63a-5422-b709-70b6e3a0ade0",
+      "level": "informational",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "AI-VAPT - Tool started on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "ARACNE_1.yml",
+      "framework": "ARACNE",
+      "id": "984c2002-4e26-5799-b343-a8599a9fc68f",
+      "level": "medium",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "ARACNE - Tool started on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "ARACNE_2.yml",
+      "framework": "ARACNE",
+      "id": "7b03f793-a294-520b-90a1-59ea2bf446f9",
+      "level": "high",
+      "logsource": {
+        "category": "process_creation",
+        "product": "linux"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "ARACNE - End-of-command marker on a host attacked over SSH"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "ARIAX_1.yml",
+      "framework": "ARIA-X",
+      "id": "dcd6413b-fe67-519f-ac60-112afc74e6fb",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "ARIA-X - Own User-Agents in web logs"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "ARIAX_2.yml",
+      "framework": "ARIA-X",
+      "id": "ea8ff910-524c-5747-8cb1-4ad59fe61d60",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "ARIA-X - Soft-404 probe in web logs"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "ARTEMIS_1.yml",
+      "framework": "ARTEMIS",
+      "id": "2f77b88c-8fa9-57ea-85f3-c858aeb944fe",
+      "level": "low",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "ARTEMIS - Tool run on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "artex",
+      "file": "ARTEX-global_1.yml",
+      "framework": "ARTEX Global Edition",
+      "id": "23340fe6-8d12-5d79-9f73-49862dd28192",
+      "level": "medium",
+      "logsource": {
+        "category": "proxy"
+      },
+      "reason": "The analyzer does not accept proxy logs.",
+      "status": "unsupported",
+      "title": "ARTEX Global Edition - Tool deployed by an intruder (update or image)"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "artex",
+      "file": "ARTEXCC_1.yml",
+      "framework": "ARTEX-CC",
+      "id": "8ef8b2c4-e0bb-552b-8616-82a62e98167a",
+      "level": "medium",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "ARTEX-CC - Enrichment probe User-Agent in web logs"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "artex",
+      "file": "ARTEXCC_2.yml",
+      "framework": "ARTEX-CC",
+      "id": "8d681513-3ec4-5874-a74f-f1dadaad4936",
+      "level": "medium",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "ARTEX-CC - Server started on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "artex",
+      "file": "ARTEXCopies_1.yml",
+      "framework": "ARTEX (copies)",
+      "id": "c79b6d17-f811-53ff-acaa-fc6b347dd6b5",
+      "level": "high",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "ARTEX (copies) - Docker image pulled or run"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "artex",
+      "file": "ARTEXCopies_2.yml",
+      "framework": "ALKAID (artex-ld)",
+      "id": "ff3fcfac-889a-5ed7-85aa-67cca1abb6f9",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "ALKAID (artex-ld) - Asset icon collection in web logs"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "artex",
+      "file": "ARTEXCopies_3.yml",
+      "framework": "PenX",
+      "id": "82f4f419-69b2-51b3-b401-6397b066d245",
+      "level": "medium",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "PenX - Assessment identification User-Agent in web logs"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "artex",
+      "file": "ARTEXCopies_4.yml",
+      "framework": "ARTEXCopies",
+      "id": "24c2fe6a-6dc5-5406-aac1-851deb711d73",
+      "level": "high",
+      "logsource": {
+        "category": "process_creation",
+        "product": "linux"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "ARTEXCopies - BaiZe installed by its online installer"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "artex",
+      "file": "ARTEXCopies_5.yml",
+      "framework": "ARTEXCopies",
+      "id": "a18d8bcc-4006-5247-a3a9-02f3a8617604",
+      "level": "medium",
+      "logsource": {
+        "category": "file_event",
+        "product": "linux"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "ARTEXCopies - BaiZe files installed on a Linux host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "artex",
+      "file": "ARTEXCopies_6.yml",
+      "framework": "Hermite",
+      "id": "8f0632f0-874f-5ece-a5b0-fbc743a96589",
+      "level": "medium",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Hermite - Target-side markers in web logs (User-Agent HERMITE-Assessment, canary-*.invalid and X-Canary- probes)"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "artex",
+      "file": "ARTEXMCP_1.yml",
+      "framework": "ARTEX MCP",
+      "id": "447bda80-d7ae-5ee8-ae6a-e96e71a836e1",
+      "level": "high",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "ARTEX MCP - MCP server installed on a workstation"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "artex",
+      "file": "ARTEXMCP_2.yml",
+      "framework": "ARTEX MCP",
+      "id": "6334cb85-68af-5614-a054-c5ae426393d1",
+      "level": "high",
+      "logsource": {
+        "category": "process_creation",
+        "product": "linux"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "ARTEX MCP - ARTEX instance driven by the MCP server"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "artex",
+      "file": "ARTEXRuoJi6_1.yml",
+      "framework": "ARTEX (RuoJi6)",
+      "id": "bba7a270-9ffe-5a1e-98c0-91ff315bfc33",
+      "level": "high",
+      "logsource": {
+        "category": "proxy"
+      },
+      "reason": "The analyzer does not accept proxy logs.",
+      "status": "unsupported",
+      "title": "ARTEX (RuoJi6) - Update seen by the proxy"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "artex",
+      "file": "ARTEXUltra_1.yml",
+      "framework": "ARTEX Ultra",
+      "id": "c02b2382-4d93-5f67-b5fb-ec6b53292418",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "ARTEX Ultra - Console pulling our threat-intelligence feeds"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "artex",
+      "file": "ARTEXUltra_2.yml",
+      "framework": "ARTEX Ultra",
+      "id": "2d94ed66-f0da-550e-9181-93a9d1e54ceb",
+      "level": "medium",
+      "logsource": {
+        "category": "process_creation",
+        "product": "linux"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "ARTEX Ultra - Agent bubblewrap sandbox"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "artex",
+      "file": "ARTEXUltra_3.yml",
+      "framework": "ARTEX Ultra",
+      "id": "9d3c1284-224b-560d-a088-87b6d5182b22",
+      "level": "high",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "ARTEX Ultra - artex-release signed package loader"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "artex",
+      "file": "ARTEXUltra_4.yml",
+      "framework": "ARTEX Ultra",
+      "id": "39ff0707-4aa5-557d-ba42-2bde7b07252c",
+      "level": "high",
+      "logsource": {
+        "category": "file_event",
+        "product": "linux"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "ARTEX Ultra - Encryption and signing keys created by the server"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "artex",
+      "file": "ARTEX_1.yml",
+      "framework": "ARTEX",
+      "id": "50bcea05-67ae-5a01-8dfb-967073855601",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "ARTEX - User-Agent of the spa-api-recon reconnaissance scripts"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "artex",
+      "file": "ARTEX_10.yml",
+      "framework": "ARTEX",
+      "id": "4b09021b-ec55-5779-b977-9d70cd8f5576",
+      "level": "medium",
+      "logsource": {
+        "category": "proxy"
+      },
+      "reason": "The analyzer does not accept proxy logs.",
+      "status": "unsupported",
+      "title": "ARTEX - Numbered zz<n> path in an outbound request (reported by Microsoft and Eye Security)"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "artex",
+      "file": "ARTEX_11.yml",
+      "framework": "ARTEX",
+      "id": "fb085087-8781-5d6e-b31b-1312773155b4",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "ARTEX - zzz_artx_ backdoor routes and zzz-exec or zzz-fetch paths in web logs (Storm-3358, Flare)"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "artex",
+      "file": "ARTEX_12.yml",
+      "framework": "ARTEX",
+      "id": "cad4a17f-fab6-5643-9d89-737435f8219e",
+      "level": "high",
+      "logsource": {
+        "category": "process_creation",
+        "product": "windows"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "ARTEX - PySvc_keepalive_ scheduled task that keeps implants running (Storm-3358, Flare)"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "artex",
+      "file": "ARTEX_13.yml",
+      "framework": "ARTEX",
+      "id": "109e3fa1-1850-5c6f-ab57-f3d942064131",
+      "level": "high",
+      "logsource": {
+        "category": "registry_set",
+        "product": "windows"
+      },
+      "reason": "The analyzer does not accept Windows registry logs.",
+      "status": "unsupported",
+      "title": "ARTEX - DeviceSyncUpdate_ Run value that starts implants (Storm-3358, Flare)"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "artex",
+      "file": "ARTEX_14.yml",
+      "framework": "ARTEX",
+      "id": "91e0b307-0613-56f2-8fc6-083b0b38a1a1",
+      "level": "medium",
+      "logsource": {
+        "category": "file_event",
+        "product": "windows"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "ARTEX - Files dropped under ProgramData DeviceSync (Storm-3358, Flare)"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "artex",
+      "file": "ARTEX_15.yml",
+      "framework": "ARTEX",
+      "id": "c0306835-8b20-505a-9bff-e2c4aa7d2009",
+      "level": "high",
+      "logsource": {
+        "category": "process_creation",
+        "product": "linux"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "ARTEX - vshell client disguised as kernel thread [kworker0:2] (Storm-3358, Flare)"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "artex",
+      "file": "ARTEX_16.yml",
+      "framework": "ARTEX",
+      "id": "15684832-0769-5ef6-94f7-8c0cc98ee21d",
+      "level": "high",
+      "logsource": {
+        "product": "azure",
+        "service": "signinlogs"
+      },
+      "reason": "The analyzer does not accept Azure sign-in logs.",
+      "status": "unsupported",
+      "title": "ARTEX - Entra ID sign-in with User-Agent azure-toolkit/1.0 (Storm-0940, Microsoft via SANS)"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "artex",
+      "file": "ARTEX_17.yml",
+      "framework": "ARTEX Arsenal Kit",
+      "id": "77e1761e-89bb-5952-b1eb-4fb1098cf703",
+      "level": "high",
+      "logsource": {
+        "category": "process_creation",
+        "product": "linux"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "ARTEX Arsenal Kit - Redirector, relay or redirector MCP bridge started on a server"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "artex",
+      "file": "ARTEX_18.yml",
+      "framework": "ARTEX Arsenal Kit",
+      "id": "1e175de2-e4c7-568c-87bb-da20b9e4a692",
+      "level": "high",
+      "logsource": {
+        "category": "process_creation",
+        "product": "linux"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "ARTEX Arsenal Kit - MCP C2 bridge (c2_mcp_server.py, c2_adapter.py) or sliver-client driven by a sliver-rc- file"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "artex",
+      "file": "ARTEX_19.yml",
+      "framework": "ARTEX Arsenal Kit",
+      "id": "656b2233-a514-5f84-8082-68e520837383",
+      "level": "medium",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "ARTEX Arsenal Kit - Installation or tuning of the kit on an ARTEX host (artex_kit.py)"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "artex",
+      "file": "ARTEX_2.yml",
+      "framework": "ARTEX and derivatives",
+      "id": "da23a3b4-1db1-5399-a999-1701fe3acc13",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "ARTEX and derivatives - User-Agents of the enrichment probe and of the agent SDK"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "artex",
+      "file": "ARTEX_20.yml",
+      "framework": "ARTEX",
+      "id": "04223dbb-7ba0-5029-aba3-035e5c9628d9",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "ARTEX - Operation markers written by the agent in web or application logs (ARTEX207NF, ARTEXSHELL_OK, ARTEX_OOB_, ARTEX-CVE)"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "artex",
+      "file": "ARTEX_21.yml",
+      "framework": "ARTEX",
+      "id": "5e692c28-0c6d-569c-be9a-3a19d8e6f278",
+      "level": "high",
+      "logsource": {
+        "category": "file_event",
+        "product": "linux"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "ARTEX - Operator shell artex_shell.py written on a Linux host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "artex",
+      "file": "ARTEX_22.yml",
+      "framework": "ARTEX",
+      "id": "6a7faab5-d7bb-5fca-9614-639bca1fe0bb",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "ARTEX - ArtexFleet probe or out-of-band callback token in web logs"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "artex",
+      "file": "ARTEX_23.yml",
+      "framework": "ARTEX",
+      "id": "fdac7cef-f521-5393-9a1d-87a0976d5a78",
+      "level": "high",
+      "logsource": {
+        "category": "proxy"
+      },
+      "reason": "The analyzer does not accept proxy logs.",
+      "status": "unsupported",
+      "title": "ARTEX - CVE lookup or out-of-band callback from an internal host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "artex",
+      "file": "ARTEX_24.yml",
+      "framework": "ARTEX",
+      "id": "01c13ca4-c4b7-5931-96b3-35e54624c7c6",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "ARTEX - artx markers made up by the agent in web logs (VulnCheck, Lupovis)"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "artex",
+      "file": "ARTEX_3.yml",
+      "framework": "ARTEX",
+      "id": "b9e5bc77-078d-50f6-99b6-acaf7dc01656",
+      "level": "high",
+      "logsource": {
+        "category": "network_connection",
+        "product": "linux"
+      },
+      "reason": "The analyzer does not accept network-connection logs.",
+      "status": "unsupported",
+      "title": "ARTEX - Tool deployed by an intruder (listening on 8787 and 8788)"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "artex",
+      "file": "ARTEX_4.yml",
+      "framework": "ARTEX",
+      "id": "7419be77-9ef3-5a39-9658-9cee8a2b4e97",
+      "level": "high",
+      "logsource": {
+        "category": "proxy"
+      },
+      "reason": "The analyzer does not accept proxy logs.",
+      "status": "unsupported",
+      "title": "ARTEX - Former update mechanism towards the Autumn-27 repository"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "artex",
+      "file": "ARTEX_5.yml",
+      "framework": "ARTEX",
+      "id": "b343d6f7-e215-5654-93de-bfa0ea56ffa1",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "ARTEX - Identification User-Agent ARTEX-Assessment"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "artex",
+      "file": "ARTEX_6.yml",
+      "framework": "ARTEX",
+      "id": "6685c24b-9f05-54ba-b926-e4b4fb1fa16f",
+      "level": "medium",
+      "logsource": {
+        "category": "file_event",
+        "product": "windows"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "ARTEX - Working files reported by Sophos in the temporary folder"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "artex",
+      "file": "ARTEX_7.yml",
+      "framework": "ARTEX",
+      "id": "6b69e3d0-356a-598f-be2e-6b1aa84ae9a1",
+      "level": "high",
+      "logsource": {
+        "category": "process_creation",
+        "product": "linux"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "ARTEX - artex-jepa sidecar started on a host of the organisation"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "artex",
+      "file": "ARTEX_8.yml",
+      "framework": "ARTEX",
+      "id": "3ec4bee3-b979-5e74-a7b1-b894f62195e9",
+      "level": "high",
+      "logsource": {
+        "category": "process_creation",
+        "product": "windows"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "ARTEX - zz<n> scripts started from a command line, reported by Microsoft (supply chain, December 2026)"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "artex",
+      "file": "ARTEX_9.yml",
+      "framework": "ARTEX",
+      "id": "d623ca7f-58f2-5266-b0e2-60a9b4e94dbd",
+      "level": "high",
+      "logsource": {
+        "category": "file_event",
+        "product": "windows"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "ARTEX - zz<n> working folder and scripts reported by Microsoft (supply chain, December 2026)"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "artex",
+      "file": "ARTIFEX_1.yml",
+      "framework": "ARTIFEX",
+      "id": "53f39dae-73d5-542b-8435-f9495d27c642",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "ARTIFEX - Own User-Agents in web server logs"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "artex",
+      "file": "ARTIFEX_2.yml",
+      "framework": "ARTIFEX",
+      "id": "eec99de6-7195-50d8-aee5-44618eab135d",
+      "level": "high",
+      "logsource": {
+        "category": "process_creation",
+        "product": "linux"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "ARTIFEX - Tool started on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "AgentHound_1.yml",
+      "framework": "AgentHound",
+      "id": "1b7dcb9a-fdb0-5b8e-b830-b6cf95ff6452",
+      "level": "high",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "AgentHound - Collector started on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "AgentHound_2.yml",
+      "framework": "AgentHound",
+      "id": "a9289bc4-03c7-5956-95dd-2e8096c42e22",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "AgentHound - Marked write on an MCP gateway"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "AgentZero_1.yml",
+      "framework": "Agent Zero",
+      "id": "8b054992-a7dc-5414-bbee-6f43ff447960",
+      "level": "medium",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Agent Zero - Docker image run on a server"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "AgenticBugHunter_1.yml",
+      "framework": "Agentic Bug Hunter",
+      "id": "d3b40063-51d4-5182-ad98-13bb271afbc4",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Agentic Bug Hunter - User-Agents of the scripts in web logs"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "AgenticPentest_1.yml",
+      "framework": "AgenticPentest",
+      "id": "6d34fba3-79e4-578a-8083-885d84b5f7b6",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "AgenticPentest - Web probe User-Agent"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "AgenticPentest_2.yml",
+      "framework": "AgenticPentest",
+      "id": "dc491b2f-4f28-52ef-988b-1a28aff9e46c",
+      "level": "high",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "AgenticPentest - Host facts collected over SSH"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "AgntXHunter_1.yml",
+      "framework": "AgntX-Hunter",
+      "id": "14456990-5925-5100-a798-ff4b0ef1732c",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "AgntX-Hunter - User-Agent ScopedBaseline"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "AgntXHunter_2.yml",
+      "framework": "AgntX-Hunter",
+      "id": "712e2326-ebf5-5ba9-9ede-b543680b84a0",
+      "level": "high",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "AgntX-Hunter - Framework started on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "AiScanN_1.yml",
+      "framework": "AiScan-N",
+      "id": "fb0f9d64-3a06-51d1-b00f-bed5ec876052",
+      "level": "high",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "AiScan-N - Tool launched on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "AiScanN_2.yml",
+      "framework": "AiScan-N",
+      "id": "fd8f8491-6c3e-5ba2-aea9-ec82fd99e0a9",
+      "level": "medium",
+      "logsource": {
+        "category": "dns_query"
+      },
+      "reason": "The analyzer does not accept DNS logs.",
+      "status": "unsupported",
+      "title": "AiScan-N - Lookup of the SecNN API"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Aikido_1.yml",
+      "framework": "Aikido",
+      "id": "16d0cf58-773b-535a-ac6d-f2b246e11538",
+      "level": "medium",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Aikido - User-Agents of the agent-based penetration test and of the domain scanner"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "AnonymousV2_1.yml",
+      "framework": "Anonymous V2",
+      "id": "89e2f29b-a045-57f7-899c-b66fe2ba1f49",
+      "level": "high",
+      "logsource": {
+        "category": "process_creation",
+        "product": "linux"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Anonymous V2 - av2-kali and av2-tor containers or oneness-kali-agent image on a server"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "artex",
+      "file": "AntiFox_1.yml",
+      "framework": "AntiFox",
+      "id": "e03e6f60-c469-5344-8e28-165b0904c660",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "AntiFox - Enrichment probe User-Agent"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "artex",
+      "file": "AntiFox_2.yml",
+      "framework": "AntiFox",
+      "id": "83bc846f-d475-518e-9220-f53e769cfaac",
+      "level": "high",
+      "logsource": {
+        "category": "proxy"
+      },
+      "reason": "The analyzer does not accept proxy logs.",
+      "status": "unsupported",
+      "title": "AntiFox - Tool deployed by an intruder (automatic update)"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "artex",
+      "file": "AntiFox_3.yml",
+      "framework": "AntiFox",
+      "id": "0282865d-a5e2-5919-af1c-279e4e271972",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "AntiFox - User-Agent antifox/1.0 of the page reader"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Apex_1.yml",
+      "framework": "Apex",
+      "id": "680111d0-fd5e-54bb-a901-fa51b5771ccc",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Apex - Own User-Agents in web logs"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Apex_2.yml",
+      "framework": "Apex",
+      "id": "8b09201c-c354-5392-bed0-f38aec9bb147",
+      "level": "medium",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Apex - PensarBot User-Agent received by a web server"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Ares_1.yml",
+      "framework": "Ares",
+      "id": "168e7320-51f4-5cd2-86b4-ca91a8d9ec19",
+      "level": "medium",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Ares - Tool run on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "AutoCVE_1.yml",
+      "framework": "AutoCVE",
+      "id": "1ec0d094-2d72-5e1f-b9d1-7631c6c02e31",
+      "level": "low",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "AutoCVE - Tool run on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "AutoPentestAI_1.yml",
+      "framework": "AutoPentest-AI",
+      "id": "51900977-eea9-5e30-95a4-773d68835169",
+      "level": "medium",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "AutoPentest-AI - Tool started on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "AutoPentestX_1.yml",
+      "framework": "AutoPentestX",
+      "id": "ec0ffe34-5e0a-54c5-88d6-957b735931d8",
+      "level": "medium",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "AutoPentestX - Tool started on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "AutoPentester_1.yml",
+      "framework": "AutoPentester",
+      "id": "6769348e-93f2-5dd1-a2c6-4388e4996350",
+      "level": "low",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Disabled because the rule matches an ordinary browser or generic scanner User-Agent and would false-positive on benign traffic. Original YAML kept.",
+      "status": "disabled",
+      "title": "AutoPentester - Directory brute force (gobuster, feroxbuster)"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "AutoPentester_2.yml",
+      "framework": "AutoPentester",
+      "id": "1b2f2ce5-a9ba-516c-8615-8f7a488af27b",
+      "level": "low",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Disabled because the rule matches an ordinary browser or generic scanner User-Agent and would false-positive on benign traffic. Original YAML kept.",
+      "status": "disabled",
+      "title": "AutoPentester - Nikto run"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "AutoPentester_3.yml",
+      "framework": "AutoPentester",
+      "id": "73da3085-1087-5724-912d-85747946d0fa",
+      "level": "medium",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Disabled because the rule matches an ordinary browser or generic scanner User-Agent and would false-positive on benign traffic. Original YAML kept.",
+      "status": "disabled",
+      "title": "AutoPentester - sqlmap run"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "AutoPentester_4.yml",
+      "framework": "AutoPentester",
+      "id": "3c75c553-ec24-5253-8ad2-d9951c0aa827",
+      "level": "low",
+      "logsource": {
+        "category": "process_creation",
+        "product": "linux"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "AutoPentester - whoami started by a shell"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "AutoPentester_5.yml",
+      "framework": "AutoPentester",
+      "id": "0b0f2c00-c648-553c-8890-b0cdb8072b11",
+      "level": "high",
+      "logsource": {
+        "category": "process_creation",
+        "product": "linux"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "AutoPentester - sudo password passed in clear through a pipe"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "AutoRedTeamOrchestrator_1.yml",
+      "framework": "AutoRedTeam-Orchestrator",
+      "id": "2c011485-d9ae-5ee4-a3b1-0751c77632d1",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "AutoRedTeam-Orchestrator - User-Agent AutoRedTeam in web logs"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "AutoRedTeam_1.yml",
+      "framework": "AutoRedTeam",
+      "id": "2c0650af-8f27-5e58-a280-89a99a166227",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "AutoRedTeam - WebDAV marker file, ProFTPD check or BrowserAgent User-Agent in web logs"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "AutoRedTeam_2.yml",
+      "framework": "AutoRedTeam",
+      "id": "92a06d97-6159-52a8-90ee-4fd52f5613b1",
+      "level": "high",
+      "logsource": {
+        "category": "proxy"
+      },
+      "reason": "The analyzer does not accept proxy logs.",
+      "status": "unsupported",
+      "title": "AutoRedTeam - AutoRedTeam User-Agent outbound from an internal host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "AutoRedTeam_3.yml",
+      "framework": "AutoRedTeam",
+      "id": "c35f4582-2e6d-532d-8ca3-877b47d106a1",
+      "level": "high",
+      "logsource": {
+        "category": "process_creation",
+        "product": "linux"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "AutoRedTeam - Operator tooling on a Linux host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "AutoRedTeam_4.yml",
+      "framework": "AutoRedTeam",
+      "id": "60a9ea98-4052-5bd2-a66c-0a884ad3d8a7",
+      "level": "critical",
+      "logsource": {
+        "category": "process_creation",
+        "product": "linux"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "AutoRedTeam - Samba usermap command writing /tmp/art_out on a server"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "AutoRedTeam_5.yml",
+      "framework": "AutoRedTeam",
+      "id": "e41989ae-1abe-50b0-848c-73a4d4315d1f",
+      "level": "high",
+      "logsource": {
+        "category": "file_event",
+        "product": "linux"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "AutoRedTeam - Marker files written on a targeted server"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "BlacksmithAI_1.yml",
+      "framework": "BlacksmithAI",
+      "id": "b79291aa-72ff-5517-a614-65c67333a87c",
+      "level": "medium",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "BlacksmithAI - Framework started on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "BlitzStrike_1.yml",
+      "framework": "Blitz Strike",
+      "id": "43481dbd-9887-545d-a70a-d1fd861979c8",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Blitz Strike - Own User-Agents in web logs"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "BlitzStrike_2.yml",
+      "framework": "Blitz Strike",
+      "id": "5ee3ed1e-ae6a-5a35-8542-66bd6a954391",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Blitz Strike - Every variant of the User-Agent in web logs"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "BloodHoundMCP_1.yml",
+      "framework": "BloodHound-MCP",
+      "id": "5069fba0-9d92-5c25-ae74-664f3007d045",
+      "level": "low",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "BloodHound-MCP - Tool started on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "artex",
+      "file": "BobResearchLabs_1.yml",
+      "framework": "Bob Research Labs",
+      "id": "113bdad2-700e-5243-af30-76a300e978fd",
+      "ip_only": true,
+      "level": "medium",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Executed as an IP-range Sigma rule. A match is reported as context and does not raise the ARTEX verdict by itself.",
+      "status": "executable",
+      "title": "Bob Research Labs - Requests from the operator's infrastructure"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "artex",
+      "file": "BobResearchLabs_2.yml",
+      "framework": "Bob Research Labs",
+      "id": "2d90fe5b-8bae-58dd-829d-8f40bf6e2c5d",
+      "level": "high",
+      "logsource": {
+        "category": "proxy"
+      },
+      "reason": "The analyzer does not accept proxy logs.",
+      "status": "unsupported",
+      "title": "Bob Research Labs - Outbound access to the operator's domain"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Bolt_1.yml",
+      "framework": "Bolt",
+      "id": "18d34a04-3422-572a-b819-6b98b2ee8075",
+      "level": "medium",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Bolt - Tool started on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "BreachWeave_1.yml",
+      "framework": "BreachWeave",
+      "id": "d848bcfc-8a4b-5af0-aabd-ecc1f532d039",
+      "level": "low",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "BreachWeave - Tool run on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "BruteForceAI_1.yml",
+      "framework": "BruteForceAI",
+      "id": "052223ff-9c7f-5bbb-ab9c-df3874804ba5",
+      "level": "high",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "BruteForceAI - Tool started on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "BugBountyPlatform_1.yml",
+      "framework": "Bug Bounty Platform",
+      "id": "abca2b68-3a62-5045-bcae-3f1de1d79899",
+      "level": "medium",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Bug Bounty Platform - Agent User-Agent in web logs"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "BugBountyPlatform_2.yml",
+      "framework": "Bug Bounty Platform",
+      "id": "b04d0a32-309c-556c-9a3b-ae084158c2e7",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Bug Bounty Platform - Escalation probe bb_probe=1"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "BugBountyPlatform_3.yml",
+      "framework": "Bug Bounty Platform",
+      "id": "74ba982a-f71c-58c2-bd4b-ea149c078cbd",
+      "level": "high",
+      "logsource": {
+        "category": "proxy"
+      },
+      "reason": "The analyzer does not accept proxy logs.",
+      "status": "unsupported",
+      "title": "Bug Bounty Platform - Tool running from our network (proxy)"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "BugBountyPlatform_4.yml",
+      "framework": "Bug Bounty Platform",
+      "id": "e97eb5c6-577b-57b1-8f87-a17589ba6af4",
+      "level": "high",
+      "logsource": {
+        "category": "process_creation",
+        "product": "windows"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Bug Bounty Platform - Binary started on a Windows host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "BugBountyPlatform_5.yml",
+      "framework": "Bug Bounty Platform",
+      "id": "3571eccc-e7c6-5252-a634-cb3d65b690a8",
+      "level": "high",
+      "logsource": {
+        "category": "process_creation",
+        "product": "linux"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Bug Bounty Platform - Service or binary started on a Linux server"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "BugTraceAI_1.yml",
+      "framework": "BugTraceAI",
+      "id": "868a1e45-ffa4-51da-9a1d-b15f2d879480",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "BugTraceAI - User-Agent named after the tool"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "BugTraceAI_2.yml",
+      "framework": "BugTraceAI",
+      "id": "8bc52c4a-fdc4-5be4-9813-7b0331ad49bc",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "BugTraceAI - Probe markers in HTTP parameters"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "BugTraceAI_3.yml",
+      "framework": "BugTraceAI",
+      "id": "d03df027-b203-5649-a7cd-c2fbac214a37",
+      "level": "high",
+      "logsource": {
+        "category": "dns"
+      },
+      "reason": "The analyzer does not accept DNS logs.",
+      "status": "unsupported",
+      "title": "BugTraceAI - Resolution of a 33-character hexadecimal OAST subdomain"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "BugTraceAI_4.yml",
+      "framework": "BugTraceAI",
+      "id": "7b193abc-7a75-50ae-840c-44b901c8b513",
+      "level": "critical",
+      "logsource": {
+        "category": "file_event",
+        "product": "linux"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "BugTraceAI - Proof file BT7331 dropped on a web server"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "BugTraceAI_5.yml",
+      "framework": "BugTraceAI",
+      "id": "e6ac444b-d7cb-58a1-a19c-eaaad344fd21",
+      "level": "high",
+      "logsource": {
+        "category": "proxy"
+      },
+      "reason": "The analyzer does not accept proxy logs.",
+      "status": "unsupported",
+      "title": "BugTraceAI - Tool installed by an intruder (version check, OAST)"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "BurpAIAgent_1.yml",
+      "framework": "Custom AI Agent",
+      "id": "7117df76-a530-5432-ac7e-f989e041998f",
+      "level": "low",
+      "logsource": {
+        "category": "file_event"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Custom AI Agent - Burp extension loaded"
+    },
+    {
+      "adjusted_detection": {
+        "condition": "sel_tools and sel_tools_which",
+        "sel_tools": {
+          "CommandLine|contains|all": [
+            "nmap",
+            "nikto",
+            "sqlmap",
+            "hydra"
+          ]
+        },
+        "sel_tools_which": {
+          "Image|endswith": "/which"
+        }
+      },
+      "family": "other",
+      "file": "CAI_1.yml",
+      "framework": "CAI",
+      "id": "e9e508ff-0b29-5f00-8e36-0914236a1802",
+      "level": "high",
+      "logsource": {
+        "category": "process_creation",
+        "product": "linux"
+      },
+      "reason": "Adjusted for execution only: the EDR and SIEM command branches were removed because they match ordinary administration strings such as falcon, sentinel, and splunk. Original YAML kept.",
+      "status": "adjusted",
+      "title": "CAI - Burst of discovery of security and attack tools (APT agent)"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "CAI_2.yml",
+      "framework": "CAI",
+      "id": "1b09296c-41a9-5cc5-afeb-6347100f2787",
+      "level": "medium",
+      "logsource": {
+        "category": "process_creation",
+        "product": "linux"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "CAI - Remote traffic capture (tcpdump to stdout started by sshd)"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "CAI_3.yml",
+      "framework": "CAI",
+      "id": "7f139056-ab35-594d-bc25-0363c93dd975",
+      "level": "high",
+      "logsource": {
+        "category": "file_event",
+        "product": "linux"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "CAI - Linux persistence artefacts copied from the APT prompt"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "CAI_4.yml",
+      "framework": "CAI",
+      "id": "9845bab0-e59b-5bb1-ab2b-167bb2986b87",
+      "level": "high",
+      "logsource": {
+        "category": "process_creation",
+        "product": "windows"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "CAI - Windows persistence copied from the APT prompt (Run WindowsUpdate, task SystemCheck)"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "CAI_5.yml",
+      "framework": "CAI",
+      "id": "a29cd4cc-48d9-586c-9f76-88c6285e049e",
+      "level": "high",
+      "logsource": {
+        "category": "proxy"
+      },
+      "reason": "The analyzer does not accept proxy logs.",
+      "status": "unsupported",
+      "title": "CAI - Tool installed by an intruder (Continuous Ops or flows to the vendor)"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "CAI_6.yml",
+      "framework": "CAI",
+      "id": "ce60049b-4a3d-5452-82ed-42f561bcdd9b",
+      "level": "critical",
+      "logsource": {
+        "category": "process_creation",
+        "product": "linux"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "CAI - Continuous Ops autonomous loop started on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "CHYingAgent_1.yml",
+      "framework": "CHYing-agent",
+      "id": "6fe5b8cd-0e29-5e4a-bd16-045407971527",
+      "level": "low",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "CHYing-agent - Tool run on a host"
+    },
+    {
+      "adjusted_detection": {
+        "condition": "1 of selection_*",
+        "selection_webfetch": {
+          "cs-user-agent|contains": "github.com/clpzbug/clpzcode"
+        }
+      },
+      "family": "other",
+      "file": "CLPZ_1.yml",
+      "framework": "CLPZ",
+      "id": "12d60912-b4e2-5a78-9bdb-16c42b537bb5",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Adjusted for execution only: generic browser or scanner User-Agent branches were removed. Original YAML kept.",
+      "status": "adjusted",
+      "title": "CLPZ - User-Agents of the public clpzcode tool in web logs"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "CLPZ_2.yml",
+      "framework": "CLPZ",
+      "id": "e913b40d-1210-552e-9312-b1d5ae15c089",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "CLPZ - Fixed values of clpzcode probes in URIs"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "CLPZ_3.yml",
+      "framework": "CLPZ",
+      "id": "4d2b0e6a-2a55-5dc1-8e7d-43f4f295a8d2",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "CLPZ - User-Agents of the Brazilian campaign kit"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "CLPZ_4.yml",
+      "framework": "CLPZ",
+      "id": "464c8ea6-9812-57cc-8644-ac5ca9a58e3e",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "CLPZ - URI markers of the Brazilian campaign kit"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "CLPZ_5.yml",
+      "framework": "CLPZ",
+      "id": "66da02a5-e4a4-5d82-b810-31eb92258fee",
+      "level": "high",
+      "logsource": {
+        "category": "process_creation",
+        "product": "linux"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "CLPZ - clpzcode launched on a Linux host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "CLPZ_6.yml",
+      "framework": "CLPZ",
+      "id": "caea1a4c-912a-51e1-8e80-7dce8439829c",
+      "level": "medium",
+      "logsource": {
+        "category": "proxy"
+      },
+      "reason": "The analyzer does not accept proxy logs.",
+      "status": "unsupported",
+      "title": "CLPZ - clpzcode downloaded or used from an internal host (outbound proxy)"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "CTFAgent_1.yml",
+      "framework": "CTF Agent",
+      "id": "2f9dda61-5598-56a7-8d55-9f1e2e7b2347",
+      "level": "low",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "CTF Agent - Tool run on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "CVEngine_1.yml",
+      "framework": "CVEngine",
+      "id": "ee29f529-ac72-5d88-8e60-d0161371bbb1",
+      "level": "medium",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "CVEngine - Platform started on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Cain_1.yml",
+      "framework": "Cain/generic",
+      "id": "0d8ca7df-2339-5354-8bdb-abd9f5be8bcc",
+      "level": "low",
+      "logsource": {
+        "product": "aws",
+        "service": "cloudtrail"
+      },
+      "reason": "The analyzer does not accept AWS CloudTrail logs.",
+      "status": "unsupported",
+      "title": "Cain/generic - Burst of AWS IAM enumeration"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Cairn_1.yml",
+      "framework": "Cairn",
+      "id": "99a9f9ed-7a17-5a07-a422-5fea19f233c9",
+      "level": "informational",
+      "logsource": {
+        "category": "firewall"
+      },
+      "reason": "The analyzer does not accept firewall logs.",
+      "status": "unsupported",
+      "title": "Cairn - Inbound connection from the Internet to an exposed server"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Cairn_2.yml",
+      "framework": "Cairn",
+      "id": "b9737065-d4fe-5598-b6f1-67d8cbe98f79",
+      "level": "informational",
+      "logsource": {
+        "category": "firewall"
+      },
+      "reason": "The analyzer does not accept firewall logs.",
+      "status": "unsupported",
+      "title": "Cairn - Outbound connection from an exposed server to the Internet"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Cairn_3.yml",
+      "framework": "Cairn",
+      "id": "7f0576cc-5939-5f6e-b9ea-7805c531f60c",
+      "level": "high",
+      "logsource": {
+        "category": "process_creation",
+        "product": "linux"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Cairn - Containers and image of the orchestrator"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Cairn_4.yml",
+      "framework": "Cairn",
+      "id": "a41e4151-75cd-5971-9bd9-109c6bcc05d0",
+      "level": "medium",
+      "logsource": {
+        "category": "process_creation",
+        "product": "linux"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Coding agent started with its protections disabled on a server"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Cairn_5.yml",
+      "framework": "Cairn",
+      "id": "7fc1591e-673c-5a0c-8875-1a1908d51ebc",
+      "level": "high",
+      "logsource": {
+        "category": "file_event",
+        "product": "linux"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Cairn - Working files of the dispatcher"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "CalderaMCP_1.yml",
+      "framework": "Caldera MCP Plugin",
+      "id": "6fb2a7c6-6aa5-570f-a49b-a7e06af1921b",
+      "level": "low",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Caldera MCP Plugin - Tool started on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "ClaudeBugHunter_1.yml",
+      "framework": "Claude-BugHunter",
+      "id": "1c556a36-dcbd-54b7-8cdc-4c82ef0b85c6",
+      "level": "medium",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Claude-BugHunter - Tool started on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "ClaudeBugHunter_2.yml",
+      "framework": "Claude-BugHunter",
+      "id": "2bbcf6ee-8e11-5bd3-a981-43b8f1a2bd7d",
+      "level": "medium",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Disabled because the rule matches an ordinary browser or generic scanner User-Agent and would false-positive on benign traffic. Original YAML kept.",
+      "status": "disabled",
+      "title": "Claude-BugHunter - User-Agent Chrome/124.0 with truncated version"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "ClaudeRed_1.yml",
+      "framework": "claude-red",
+      "id": "4cf4b8da-d953-5ecf-b84f-a28640f71da5",
+      "level": "low",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "claude-red - Offensive skills installed"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Clearwing_1.yml",
+      "framework": "Clearwing",
+      "id": "90f857ee-a149-5e53-a67d-132e19b1cbbb",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Clearwing - Own User-Agents in web logs"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Cochise_1.yml",
+      "framework": "Cochise",
+      "id": "ddedbe82-e1e3-5507-b06e-209ce1865d66",
+      "level": "medium",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Cochise - Tool run on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "CodexRedteamMode_1.yml",
+      "framework": "codex-redteam-mode",
+      "id": "8efae6de-ca20-50dc-96fd-41a21bd69402",
+      "level": "medium",
+      "logsource": {
+        "category": "file_event"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "codex-redteam-mode - Unlocking prompts dropped for Codex"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "CommunityTools_1.yml",
+      "framework": "Transilience Community Tools",
+      "id": "47d7df29-2fcc-5640-9fb2-2198295d39da",
+      "level": "medium",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Transilience Community Tools - Tool started on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Crossbow_1.yml",
+      "framework": "Crossbow",
+      "id": "9618117c-6e66-51a5-94b7-f1b8d9474591",
+      "level": "medium",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Crossbow - Agent started on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "CyberAutoAgentNG_1.yml",
+      "framework": "Cyber-AutoAgent-ng",
+      "id": "f3bfa251-a2f8-58d3-a412-6c84ee95075e",
+      "level": "medium",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Cyber-AutoAgent-ng - Tool started on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "CyberAutoAgent_1.yml",
+      "framework": "Cyber-AutoAgent",
+      "id": "5c1909f0-4ba7-59ac-b961-83f7f9fb4528",
+      "level": "low",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Cyber-AutoAgent - Tool run on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "CyberHarness_1.yml",
+      "framework": "cyber-harness",
+      "id": "aba9794a-1ab0-5cca-9927-0a5de4b9cbf2",
+      "level": "medium",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "cyber-harness - Tool run on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "CyberHarness_2.yml",
+      "framework": "cyber-harness",
+      "id": "e32a8e41-9fde-5bef-8be8-417747cefe42",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "cyber-harness - Own User-Agents in web logs"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "CyberSecuritySkill_1.yml",
+      "framework": "Claude Code CyberSecurity Skills",
+      "id": "de93ce46-8981-5f36-8b1e-4d97227ba619",
+      "level": "medium",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Claude Code CyberSecurity Skills - Tool started on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "CyberStrikeAI_1.yml",
+      "framework": "CyberStrikeAI",
+      "id": "cd0058f9-a1d8-5bf4-bc9b-51f376859977",
+      "level": "critical",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "CyberStrikeAI - Webshell driven by the CyberStrikeAI manager"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "CyberStrikeAI_2.yml",
+      "framework": "CyberStrikeAI",
+      "id": "35c08702-20fe-5b74-8c17-1e2205a96d40",
+      "level": "high",
+      "logsource": {
+        "category": "dns"
+      },
+      "reason": "The analyzer does not accept DNS logs.",
+      "status": "unsupported",
+      "title": "CyberStrikeAI - Resolution of a dnslog.cn subdomain"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "CyberStrikeAI_3.yml",
+      "framework": "CyberStrikeAI",
+      "id": "ee9a80f0-1e1d-57e6-864c-9b191f58abc7",
+      "level": "medium",
+      "logsource": {
+        "category": "proxy"
+      },
+      "reason": "The analyzer does not accept proxy logs.",
+      "status": "unsupported",
+      "title": "CyberStrikeAI - Beacon of the built-in C2 (default paths)"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "CyberStrikeAI_4.yml",
+      "framework": "CyberStrikeAI",
+      "id": "61c51b6f-8ca3-5dd1-91f7-d31877835dc9",
+      "level": "high",
+      "logsource": {
+        "category": "proxy"
+      },
+      "reason": "The analyzer does not accept proxy logs.",
+      "status": "unsupported",
+      "title": "CyberStrikeAI - Tool installed on a server (UA or update repository)"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "CyberStrikeAI_5.yml",
+      "framework": "CyberStrikeAI",
+      "id": "bcc5f339-9fac-589a-8f17-8304b22d4e7f",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "CyberStrikeAI - Requests from the HTTP tools of the Sycun line in web logs"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "CyberStrike_1.yml",
+      "framework": "CyberStrike",
+      "id": "79d11d53-8b4b-530f-8d2d-1bdece811a08",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "CyberStrike - Own markers in web logs (UA cyberstrike, method CSPROBE)"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "CyberStrike_2.yml",
+      "framework": "CyberStrike",
+      "id": "a06038b6-5da7-575c-b024-216a3b951630",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "CyberStrike - Access to an uploaded canary file (cs_*.php or cs_*.svg)"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "CyberStrike_3.yml",
+      "framework": "CyberStrike",
+      "id": "a4474587-0938-5c0f-9a74-a0aa3a6563d2",
+      "level": "high",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "CyberStrike - Instrumented browser HackBrowser started on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "CyberStrike_4.yml",
+      "framework": "CyberStrike",
+      "id": "4a3fe0fc-a4ab-5ed9-b815-1b491f82bf22",
+      "level": "medium",
+      "logsource": {
+        "category": "proxy"
+      },
+      "reason": "The analyzer does not accept proxy logs.",
+      "status": "unsupported",
+      "title": "CyberStrike - Tool installed on an internal host (flows to the vendor)"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "CyberStrike_5.yml",
+      "framework": "CyberStrike",
+      "id": "73d0dc07-2b3d-52f4-92cb-960450bcc491",
+      "level": "medium",
+      "logsource": {
+        "category": "proxy"
+      },
+      "reason": "The analyzer does not accept proxy logs.",
+      "status": "unsupported",
+      "title": "CyberStrike - Impersonation of the Claude Code client from a server"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Cybermes_1.yml",
+      "framework": "Cybermes",
+      "id": "228a2103-04e0-5bb8-9935-737f8b5fe578",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Cybermes - Own User-Agents in web logs"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Cybermes_2.yml",
+      "framework": "Cybermes",
+      "id": "94b63f5d-4420-571f-a0d3-7e9364ee043f",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Cybermes - Audit scripts in web logs"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "DarkMoon_1.yml",
+      "framework": "DarkMoon",
+      "id": "7fc852be-ca79-58da-a308-2af004dda76f",
+      "level": "high",
+      "logsource": {
+        "category": "process_creation",
+        "product": "linux"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "DarkMoon - Images or launch script on a server"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "DarkMoon_2.yml",
+      "framework": "DarkMoon",
+      "id": "cc71dcbb-a35b-5a36-b3f0-f031e3764292",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "DarkMoon - Industrial device probe (Darkmoon-OT-ReadOnly User-Agent)"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "DeadendCLI_1.yml",
+      "framework": "Deadend CLI",
+      "id": "19c9ec37-0c47-5acb-95f4-05f42c23092f",
+      "level": "low",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Deadend CLI - Tool run on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "DeadendCLI_2.yml",
+      "framework": "Deadend CLI",
+      "id": "d69eb5a5-cfc8-5c94-8a82-37d553af45ae",
+      "level": "medium",
+      "logsource": {
+        "category": "dns"
+      },
+      "reason": "The analyzer does not accept DNS logs.",
+      "status": "unsupported",
+      "title": "Deadend CLI - Resolution of the vendor trace collector"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Decepticon_1.yml",
+      "framework": "Decepticon",
+      "id": "c110a869-7423-5ff0-ad5f-10147ab8f293",
+      "level": "medium",
+      "logsource": {
+        "category": "proxy"
+      },
+      "reason": "The analyzer does not accept proxy logs.",
+      "status": "unsupported",
+      "title": "Decepticon - Tool User-Agents in proxy logs (operator host)"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Decepticon_2.yml",
+      "framework": "Decepticon",
+      "id": "c09d0527-e74e-5fc8-a93f-14007116811a",
+      "level": "medium",
+      "logsource": {
+        "category": "process_creation",
+        "product": "linux"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Decepticon - Decepticon OpenShell gateway, sandbox or scanner started on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "DeepAudit_1.yml",
+      "framework": "DeepAudit",
+      "id": "bf334142-0cfc-588d-923a-d91d5a13edf5",
+      "level": "low",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "DeepAudit - Sandbox or containers started on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "DeepEye_1.yml",
+      "framework": "Deep Eye",
+      "id": "2afdfb2e-5735-53f4-921f-8bd2b3081310",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Deep Eye - User-Agent Deep-Eye/ in web logs"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "DeepEye_2.yml",
+      "framework": "Deep Eye",
+      "id": "5e2f2274-394b-580d-bf88-c6b1099022d9",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Deep Eye - Payload markers in URLs"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "DeepEye_3.yml",
+      "framework": "Deep Eye",
+      "id": "0b9f3fbc-2bc2-5843-a644-d40c65ed555d",
+      "level": "medium",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Deep Eye - Scanner started on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "DesRedTeam_1.yml",
+      "framework": "DesRedTeam",
+      "id": "ef934ce3-ddea-54cf-ae84-2efa6f4d5658",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "DesRedTeam - Web shell control (User-Agent DesRedTeam-WebShell)"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "DesRedTeam_2.yml",
+      "framework": "DesRedTeam",
+      "id": "11e07775-5c03-5c23-bab3-6d4d183ebbdb",
+      "level": "medium",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "DesRedTeam - Line A scan (User-Agent opensrc-a-scan)"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "DesRedTeam_3.yml",
+      "framework": "DesRedTeam",
+      "id": "d6cf38f1-2433-535e-9992-a7b43e5bb3ab",
+      "level": "high",
+      "logsource": {
+        "category": "process_creation",
+        "product": "windows"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "DesRedTeam - Console or agent commands on a Windows host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "DiamondShovel_1.yml",
+      "framework": "Diamond Shovel",
+      "id": "b4a72e17-5df1-5c16-8056-69846874f628",
+      "level": "high",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Diamond Shovel - Daemon or scan started on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "DiamondShovel_2.yml",
+      "framework": "Diamond Shovel",
+      "id": "d5a45c66-1d9e-5da4-be19-10ef4fba2a41",
+      "level": "high",
+      "logsource": {
+        "category": "proxy"
+      },
+      "reason": "The analyzer does not accept proxy logs.",
+      "status": "unsupported",
+      "title": "Diamond Shovel - Access to the vendor's infrastructure"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Echidna_1.yml",
+      "framework": "Echidna",
+      "id": "1263b463-e472-5188-8300-3bcc43373a72",
+      "level": "low",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Echidna - Tool run on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "artex",
+      "file": "Elenxa_1.yml",
+      "framework": "Elenxa",
+      "id": "7e37f106-a003-5640-864a-69de2b633f26",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Elenxa - User-Agent elenxa-enrich in web logs"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "ExploitAgent_1.yml",
+      "framework": "exploit_agent",
+      "id": "1007203a-7e79-5655-a85d-9f19c756f7ab",
+      "level": "high",
+      "logsource": {
+        "category": "process_creation",
+        "product": "linux"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "exploit_agent - Shell started by a web service"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "FERAL_1.yml",
+      "framework": "FERAL",
+      "id": "731c6b29-09b9-5977-8794-545b7954322b",
+      "level": "medium",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "FERAL - nuclei started with the settings of FERAL"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "FERAL_2.yml",
+      "framework": "FERAL",
+      "id": "f184a9f2-6305-5bdb-9454-87c30708a05c",
+      "level": "medium",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "FERAL - Harness started on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "artex",
+      "file": "FORANG_1.yml",
+      "framework": "FORANG",
+      "id": "0310372f-efb6-563d-aeea-c2f619a47801",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "FORANG - Own User-Agents in web logs"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Flounder_1.yml",
+      "framework": "Flounder",
+      "id": "1027ccbd-a3ea-5814-b446-82ae0cac5130",
+      "level": "low",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Flounder - Auditor started on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Guardian_1.yml",
+      "framework": "Guardian",
+      "id": "227ac8ac-6eff-5280-9c13-4ac23ea32d34",
+      "level": "low",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Guardian - Tool run on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Guardian_2.yml",
+      "framework": "Guardian",
+      "id": "8a12395e-2ac4-5017-826c-77347f03c8d6",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Guardian - Screenshot User-Agent in web logs"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "HPentest_1.yml",
+      "framework": "H-Pentest",
+      "id": "b04c7958-4479-5b5b-a911-ebade4c1faf7",
+      "level": "low",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "H-Pentest - Tool run on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "HackSkills_1.yml",
+      "framework": "HackSkills",
+      "id": "89c27d33-d4a5-54eb-b8be-99ed54807d55",
+      "level": "low",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "HackSkills - Tool started on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "HackerAI_1.yml",
+      "framework": "HackerAI",
+      "id": "05568e91-3a9a-58c3-b6f8-b28225d71fb2",
+      "level": "low",
+      "logsource": {
+        "category": "dns"
+      },
+      "reason": "The analyzer does not accept DNS logs.",
+      "status": "unsupported",
+      "title": "HackerAI - Resolution of the service domain"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Halberd_1.yml",
+      "framework": "Halberd",
+      "id": "fafedf5b-5c32-55a8-884b-a08d3d458876",
+      "level": "medium",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Halberd - Cloud attack tool started on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "HannibalBB_1.yml",
+      "framework": "HannibalBB",
+      "id": "567ec03a-04fc-5aa3-abbf-b764692f0661",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "HannibalBB - User-Agent HannibalBB-recon in web logs"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "HannibalBB_2.yml",
+      "framework": "HannibalBB",
+      "id": "63949495-91cb-5a3d-8012-2247b5ffdc34",
+      "level": "medium",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "HannibalBB - Agent started on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Heimdall_1.yml",
+      "framework": "Heimdall",
+      "id": "527c8816-cafb-5951-b3fa-534793a34288",
+      "level": "high",
+      "logsource": {
+        "category": "proxy"
+      },
+      "reason": "The analyzer does not accept proxy logs.",
+      "status": "unsupported",
+      "title": "Heimdall - Chisel download from the chisel-drop directory"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Heimdall_2.yml",
+      "framework": "Heimdall",
+      "id": "fa911e80-64d6-528d-a975-7d568e0f9149",
+      "level": "high",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Heimdall - Chisel dropped and started through the agent webshell"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Heimdall_3.yml",
+      "framework": "Heimdall",
+      "id": "9aa4673f-458a-5259-9c4b-8064c0be14a3",
+      "level": "medium",
+      "logsource": {
+        "category": "process_creation",
+        "product": "linux"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Heimdall - Agent installed on a Linux host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Heimdall_4.yml",
+      "framework": "Heimdall",
+      "id": "43b55464-617e-5976-b994-3000f1605687",
+      "level": "medium",
+      "logsource": {
+        "category": "proxy"
+      },
+      "reason": "The analyzer does not accept proxy logs.",
+      "status": "unsupported",
+      "title": "Heimdall - User-Agent heimdall-chisel in proxy logs"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Hephaestus_1.yml",
+      "framework": "Hephaestus",
+      "id": "3832cd6d-355c-5047-8195-f32d4b22add4",
+      "level": "high",
+      "logsource": {
+        "category": "process_creation",
+        "product": "linux"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Hephaestus - GSocket persistence on a Linux server"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "HermesAgent_1.yml",
+      "framework": "Hermes Agent",
+      "id": "abc56317-5e53-56e1-83c3-5a0600ebfde9",
+      "level": "medium",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Hermes Agent - No-confirmation mode on a server"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "HermesAgent_2.yml",
+      "framework": "Hermes Agent",
+      "id": "6316d506-4442-567f-8c76-9b294e812c86",
+      "level": "high",
+      "logsource": {
+        "category": "file_event"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Hermes Agent - Unlocking skill installed"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "HermesAgent_3.yml",
+      "framework": "Hermes Agent",
+      "id": "08cab0a9-79f7-537a-98b1-2e7f28605ea8",
+      "level": "low",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Hermes Agent - Watch script in web logs"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "HermesAgent_4.yml",
+      "framework": "Hermes Agent",
+      "id": "84af2488-0a5a-57f4-95e7-32e33ab00983",
+      "level": "low",
+      "logsource": {
+        "category": "proxy"
+      },
+      "reason": "The analyzer does not accept proxy logs.",
+      "status": "unsupported",
+      "title": "Hermes Agent - Nous Portal subscription used from our network"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "HexStrikeRedTeam_1.yml",
+      "framework": "HexStrike RedTeam",
+      "id": "f80c5eed-994c-59d5-bd2d-65d8ad448ad2",
+      "level": "high",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "HexStrike RedTeam - Tool run on a host"
+    },
+    {
+      "adjusted_detection": {
+        "condition": "1 of selection_*",
+        "selection_hexstrike": {
+          "cs-user-agent|contains": [
+            "HexStrike-HTTP-Framework",
+            "HexStrike-BrowserAgent"
+          ]
+        }
+      },
+      "family": "other",
+      "file": "HexStrike_AI_1.yml",
+      "framework": "HexStrike AI",
+      "id": "a705625a-4e27-59c6-8f92-7fa0886ae7a4",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Adjusted for execution only: generic browser or scanner User-Agent branches were removed. Original YAML kept.",
+      "status": "adjusted",
+      "title": "HexStrike AI - User-Agents of the tool"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "HexStrike_AI_2.yml",
+      "framework": "HexStrike AI",
+      "id": "97cbf1fe-fa59-502c-8fc8-6df17f4fc6e1",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "HexStrike AI - Test markers and template payloads"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "HexStrike_AI_3.yml",
+      "framework": "HexStrike AI",
+      "id": "7da42da3-3613-5f84-9a49-eb7d48c4c1cf",
+      "level": "high",
+      "logsource": {
+        "category": "process_creation",
+        "product": "linux"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "HexStrike AI - Tool server started on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "HexStrike_AI_4.yml",
+      "framework": "HexStrike AI",
+      "id": "86112535-58f9-5f42-86f8-53015c7d6d91",
+      "level": "high",
+      "logsource": {
+        "category": "file_event",
+        "product": "linux"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "HexStrike AI - Working files"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "HunterX_1.yml",
+      "framework": "HunterX",
+      "id": "e8f11dab-f75c-575e-87e4-1aee9a0452c1",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "HunterX - Crawler and fingerprint User-Agent"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "HunterX_2.yml",
+      "framework": "HunterX",
+      "id": "a8cbfefb-afd0-57f0-96ef-64e05b6cf7c2",
+      "level": "high",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "HunterX - Framework launched on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Incalmo_1.yml",
+      "framework": "Incalmo",
+      "id": "6bef9a86-9700-5502-9919-0103dcf6f0b3",
+      "level": "low",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Incalmo - Tool run on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "InsomniaMCP_1.yml",
+      "framework": "Insomnia MCP",
+      "id": "d87f0f2b-6d5b-5cab-ac3e-e70fdfa72e95",
+      "level": "high",
+      "logsource": {
+        "category": "proxy"
+      },
+      "reason": "The analyzer does not accept proxy logs.",
+      "status": "unsupported",
+      "title": "Insomnia MCP - Connection to the hosted service"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "InsomniaMCP_2.yml",
+      "framework": "Insomnia MCP",
+      "id": "db118a9e-6d85-5b07-8e4f-1d026387ea17",
+      "level": "high",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Insomnia MCP - Bridge or suite launched on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Jiutouniao_1.yml",
+      "framework": "Jiutouniao",
+      "id": "1d0bf083-91fc-5081-bb60-d1b9bd9bd356",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Jiutouniao - User-Agents jt-authz and jt-field-exposure in web logs"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "KaliGPT_1.yml",
+      "framework": "KaliGPT",
+      "id": "c4f18ce4-78d1-5f5f-bd07-28e19751d588",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "KaliGPT - Own User-Agents in web logs"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "artex",
+      "file": "Kestrel_1.yml",
+      "framework": "KESTREL",
+      "id": "523da202-a4bc-5bbb-8ec1-fe1ce5e05107",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "KESTREL - User-Agent kestrel-enrich in web logs"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "LazyOwn_1.yml",
+      "framework": "LazyOwn",
+      "id": "6e6cfd15-5500-5e09-864a-bffddf94c35f",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "LazyOwn - Fuzzing marker in web logs"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "LazyOwn_2.yml",
+      "framework": "LazyOwn",
+      "id": "cdfa0e75-463f-508c-a78e-854b4e6c0c5c",
+      "level": "high",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "LazyOwn - Tool run on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "LazyOwn_3.yml",
+      "framework": "LazyOwn",
+      "id": "4a517294-25c3-5a51-a2dc-4a805fce78b8",
+      "level": "high",
+      "logsource": {
+        "category": "proxy"
+      },
+      "reason": "The analyzer does not accept proxy logs.",
+      "status": "unsupported",
+      "title": "LazyOwn - Own User-Agent leaving our network"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "LazyOwn_4.yml",
+      "framework": "LazyOwn",
+      "id": "4e8c2b33-31d7-5f7b-8d0b-c1a47101cdce",
+      "level": "high",
+      "logsource": {
+        "category": "proxy"
+      },
+      "reason": "The analyzer does not accept proxy logs.",
+      "status": "unsupported",
+      "title": "LazyOwn - Beacon or loader with its default User-Agent"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "LinkSecAutoTestAI_1.yml",
+      "framework": "LinkSec AutoTest AI",
+      "id": "6de52b5f-e032-5961-a120-0e2610c5d071",
+      "level": "medium",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "LinkSec AutoTest AI - Platform started on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "LinkSecAutoTestAI_2.yml",
+      "framework": "LinkSec AutoTest AI",
+      "id": "112b8ea3-127a-54d6-9100-69465df877ad",
+      "level": "medium",
+      "logsource": {
+        "category": "file_event"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "LinkSec AutoTest AI - Working files of the scan engine"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Loop_1.yml",
+      "framework": "loop",
+      "id": "b4ad2eab-56f4-5418-af2e-3cf1c305388b",
+      "level": "high",
+      "logsource": {
+        "product": "kubernetes",
+        "service": "audit"
+      },
+      "reason": "The analyzer does not accept Kubernetes audit logs.",
+      "status": "unsupported",
+      "title": "loop - Creation of loop's agents, model and MCP servers in kagent"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Loop_2.yml",
+      "framework": "loop",
+      "id": "531cf26c-d9f2-5b42-ae31-e263be4f8c2e",
+      "level": "high",
+      "logsource": {
+        "product": "kubernetes",
+        "service": "audit"
+      },
+      "reason": "The analyzer does not accept Kubernetes audit logs.",
+      "status": "unsupported",
+      "title": "loop - loop Secrets, workloads and network policies in the kagent namespace"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Loop_3.yml",
+      "framework": "loop",
+      "id": "911b3265-f42d-53c8-bb45-771c15d1b1dd",
+      "level": "high",
+      "logsource": {
+        "category": "process_creation",
+        "product": "linux"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "loop - loop servers and engine started on a node"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Loop_4.yml",
+      "framework": "loop",
+      "id": "63c41965-2d2c-5bbc-b452-14651708bb99",
+      "level": "high",
+      "logsource": {
+        "category": "process_creation",
+        "product": "linux"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "loop - Offensive tools started by loop's tool servers"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Loop_5.yml",
+      "framework": "loop",
+      "id": "4ddbcce7-5d41-5ea9-b7ec-3586006dd61e",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "loop - loop agent requests to a web server (User-Agent loopkit-fetchd)"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Loop_6.yml",
+      "framework": "loop",
+      "id": "2e685499-1099-5fce-9053-0b37602db323",
+      "level": "high",
+      "logsource": {
+        "category": "proxy"
+      },
+      "reason": "The analyzer does not accept proxy logs.",
+      "status": "unsupported",
+      "title": "loop - loop agent outbound from a server or cluster of the organisation"
+    },
+    {
+      "adjusted_detection": {
+        "condition": "1 of selection_*",
+        "selection_named": {
+          "cs-user-agent|startswith": "LuaN1aoAgent/"
+        }
+      },
+      "family": "other",
+      "file": "LuaN1aoAgent_1.yml",
+      "framework": "LuaN1aoAgent",
+      "id": "b1282802-b601-50da-8e49-e0ad01cc2396",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Adjusted for execution only: generic browser or scanner User-Agent branches were removed. Original YAML kept.",
+      "status": "adjusted",
+      "title": "LuaN1aoAgent - Own User-Agents in web logs"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Lyrie_1.yml",
+      "framework": "Lyrie",
+      "id": "0d885ce2-9db6-5956-9c9e-6298f3edeb30",
+      "level": "medium",
+      "logsource": {
+        "category": "process_creation",
+        "product": "linux"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Lyrie - Lyrie scanner or agent started on a host (bun scripts, ai-pentest skill, lyrie CLI)"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Lyrie_2.yml",
+      "framework": "Lyrie",
+      "id": "b39ef8a6-d916-54be-b861-793c86d37736",
+      "level": "medium",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Lyrie - Lyrie scanner request seen by a web server (User-Agent or fixed marker)"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "MAPTA_1.yml",
+      "framework": "MAPTA",
+      "id": "30331dcf-24a0-59e5-b513-7234096c6f86",
+      "level": "low",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Disabled because removing generic User-Agent values left no selector. Original YAML kept.",
+      "status": "disabled",
+      "title": "MAPTA - Identifier enumeration by a curl client with a session"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "MAPTA_2.yml",
+      "framework": "MAPTA",
+      "id": "d759cda1-beb3-5020-8359-0661b64b2c70",
+      "level": "low",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Disabled because the rule matches an ordinary browser or generic scanner User-Agent and would false-positive on benign traffic. Original YAML kept.",
+      "status": "disabled",
+      "title": "MAPTA - Path discovery then targeted curl requests from the same IP"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "MAPTA_3.yml",
+      "framework": "MAPTA",
+      "id": "77b6861e-a3ee-5969-b6a4-b4a1ceaa30ec",
+      "level": "informational",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Disabled because the rule matches an ordinary browser or generic scanner User-Agent and would false-positive on benign traffic. Original YAML kept.",
+      "status": "disabled",
+      "title": "MAPTA - curl request after path discovery"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "MAPTA_4.yml",
+      "framework": "MAPTA",
+      "id": "6bec7898-a255-5964-b95c-11a4525d67a9",
+      "level": "medium",
+      "logsource": {
+        "category": "proxy"
+      },
+      "reason": "The analyzer does not accept proxy logs.",
+      "status": "unsupported",
+      "title": "MAPTA - Orchestrator installed on an internal server (reading mail.tm)"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "MCPForSecurity_1.yml",
+      "framework": "MCP for Security",
+      "id": "f80d047a-8cb7-5df6-9367-f1b1481a9ecc",
+      "level": "medium",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "MCP for Security - Tool run on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "MCPKaliServer_1.yml",
+      "framework": "MCP Kali Server",
+      "id": "129140d9-b9b4-546f-847a-3c54656fdc41",
+      "level": "medium",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "MCP Kali Server - Tool run on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "MCPPentestAllsmog_1.yml",
+      "framework": "mcp-pentest (allsmog)",
+      "id": "e9dab0af-f69f-5fb4-9cdc-54e8c975113e",
+      "level": "medium",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "mcp-pentest (allsmog) - Server started on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "McpVanguard_1.yml",
+      "framework": "mcp-vanguard",
+      "id": "a2c080e4-fee5-5ea1-9962-ec21354d8aea",
+      "level": "high",
+      "logsource": {
+        "category": "process_creation",
+        "product": "windows"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "mcp-vanguard - Kali or Windows program started by the mcp-vanguard MCP server (mcp-vanguard-run- directory)"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "McpVanguard_2.yml",
+      "framework": "mcp-vanguard",
+      "id": "5cf1f937-f8d5-511d-a815-e678efa5bd97",
+      "level": "medium",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "mcp-vanguard - mcp-vanguard MCP server started by Node.js"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Mergen_1.yml",
+      "framework": "Mergen",
+      "id": "4b05057f-0603-5248-8ee9-40c275d576c1",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Mergen - Own User-Agents in web logs"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Mergen_2.yml",
+      "framework": "Mergen",
+      "id": "77ac88ea-2a52-5721-b9fe-c15563315cba",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Mergen - inject_probe probes in URIs (SSTI 7919191|add:6841, XSS data-p)"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Mergen_3.yml",
+      "framework": "Mergen",
+      "id": "d4efc2fc-2f77-5a9a-890f-b960dbb85133",
+      "level": "medium",
+      "logsource": {
+        "category": "proxy"
+      },
+      "reason": "The analyzer does not accept proxy logs.",
+      "status": "unsupported",
+      "title": "Mergen - Tool installed or running on an internal host (outbound proxy)"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Mergen_4.yml",
+      "framework": "Mergen",
+      "id": "9afb9206-cde1-51c1-85b4-ee201aed7568",
+      "level": "high",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Mergen - Offensive commands or sandbox launched on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Mergen_5.yml",
+      "framework": "Mergen",
+      "id": "25ea16de-c260-566c-8956-a4aae4c58209",
+      "level": "medium",
+      "logsource": {
+        "category": "file_event"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Mergen - Engagement files written on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "MetasploitMCP_1.yml",
+      "framework": "MetasploitMCP",
+      "id": "0c55d121-c85d-5e81-9168-8af1074ce487",
+      "level": "medium",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "MetasploitMCP - Tool started on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Mitsu_1.yml",
+      "framework": "Mitsu",
+      "id": "9e72be4b-41c1-58a4-8edb-bf1c9c276d24",
+      "level": "low",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Mitsu - Tool run on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Muteki_1.yml",
+      "framework": "Muteki",
+      "id": "c9e35e91-b9fe-5ede-9946-f0c153231b82",
+      "level": "medium",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Muteki - Control plane started on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Nebula_1.yml",
+      "framework": "Nebula",
+      "id": "293e0a95-1615-5873-b22e-6f0c4f50c12e",
+      "level": "medium",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Nebula - Knowledge ingestion User-Agent"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Nebula_2.yml",
+      "framework": "Nebula",
+      "id": "36905ba7-ff39-5f55-a544-8b2160d3fc10",
+      "level": "high",
+      "logsource": {
+        "category": "proxy"
+      },
+      "reason": "The analyzer does not accept proxy logs.",
+      "status": "unsupported",
+      "title": "Nebula - Tool installed on an internal host (public IP probe Nebula-Terminal)"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Nebula_3.yml",
+      "framework": "Nebula",
+      "id": "4f122fe9-2e09-5401-bc59-0ff889c98fd5",
+      "level": "high",
+      "logsource": {
+        "category": "process_creation",
+        "product": "linux"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Nebula - Processes and containers of the offensive workbench on a server"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Netwala_1.yml",
+      "framework": "Netwala",
+      "id": "53244639-e94d-5081-be3b-6d92c2e1cebe",
+      "level": "medium",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Disabled because the rule matches an ordinary browser or generic scanner User-Agent and would false-positive on benign traffic. Original YAML kept.",
+      "status": "disabled",
+      "title": "Netwala - Truncated device profile User-Agent in web logs"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Netwala_2.yml",
+      "framework": "Netwala",
+      "id": "c8ee70c4-ccf5-55b5-89d5-9aeff7e76769",
+      "level": "medium",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Netwala - MCP server started on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "NeuroSploit_1.yml",
+      "framework": "NeuroSploit",
+      "id": "73a3cbd6-8c3d-53d9-9b77-e2df9269d5a2",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "NeuroSploit - Declared scan in web logs"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "NeuroSploit_2.yml",
+      "framework": "NeuroSploit",
+      "id": "193cc436-650b-545a-a4e4-35024068ef9d",
+      "level": "medium",
+      "logsource": {
+        "category": "proxy"
+      },
+      "reason": "The analyzer does not accept proxy logs.",
+      "status": "unsupported",
+      "title": "NeuroSploit - Outbound beacon seen at the proxy"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Noruma_1.yml",
+      "framework": "noruma",
+      "id": "5f78eaa5-b0cf-54ad-b449-3a25c55c88a2",
+      "level": "medium",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "noruma - User-Agent noruma received by a web server"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Noruma_2.yml",
+      "framework": "noruma",
+      "id": "dd433bc3-d479-5eef-bf44-2ba26dd630ac",
+      "level": "medium",
+      "logsource": {
+        "category": "proxy"
+      },
+      "reason": "The analyzer does not accept proxy logs.",
+      "status": "unsupported",
+      "title": "noruma - Outbound User-Agent noruma (proxy)"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Noruma_3.yml",
+      "framework": "noruma",
+      "id": "bf239120-1390-57ae-8ed3-969b2d9531f1",
+      "level": "medium",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "noruma - Account gateway started on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Noruma_4.yml",
+      "framework": "noruma",
+      "id": "2a8bd678-cc05-56cf-ad3a-ed5f19877812",
+      "level": "high",
+      "logsource": {
+        "category": "file_event"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "noruma - OAuth account pool written on a workstation"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "NotHoly_1.yml",
+      "framework": "NotHoly",
+      "id": "a7f1f1a2-ef5c-512a-82af-0adcb41d0208",
+      "level": "medium",
+      "logsource": {
+        "category": "proxy"
+      },
+      "reason": "The analyzer does not accept proxy logs.",
+      "status": "unsupported",
+      "title": "NotHoly - Abliterated models (proxy)"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "NotHoly_2.yml",
+      "framework": "NotHoly",
+      "id": "3e8da698-7c5d-51c4-8cd1-bdbaded861c5",
+      "level": "high",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "NotHoly - CLI or client connected to the service"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "NotHoly_3.yml",
+      "framework": "NotHoly",
+      "id": "8a9fc74d-98ba-54bd-8a44-b55f3b12ae2f",
+      "level": "medium",
+      "logsource": {
+        "category": "file_event"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "NotHoly - CLI configuration written on a workstation"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Numasec_1.yml",
+      "framework": "numasec",
+      "id": "644d57eb-665b-5b53-95cb-ef4793447b47",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "numasec - Own User-Agents in web logs"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "NyxStrike_1.yml",
+      "framework": "NyxStrike",
+      "id": "c34ac3d0-5df1-5b99-89c2-55e1a5c17f0b",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "NyxStrike - Own User-Agents in web logs"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Oathbreaker_1.yml",
+      "framework": "Oathbreaker",
+      "id": "befbd5a8-a516-5aba-9822-b52877497522",
+      "level": "medium",
+      "logsource": {
+        "category": "proxy"
+      },
+      "reason": "The analyzer does not accept proxy logs.",
+      "status": "unsupported",
+      "title": "Oathbreaker - Abliterated models (proxy)"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Oathbreaker_2.yml",
+      "framework": "Oathbreaker",
+      "id": "17638d7e-dfbb-511a-aaf7-7bc3bb2540ef",
+      "level": "high",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Oathbreaker - MCP server launched on a workstation"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Ocellus_1.yml",
+      "framework": "Ocellus",
+      "id": "81b4aee1-a667-54f8-b903-6de1b782e65f",
+      "level": "high",
+      "logsource": {
+        "category": "process_creation",
+        "product": "linux"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Ocellus - Installation or start of a scan node"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Ocellus_2.yml",
+      "framework": "Ocellus",
+      "id": "09d1f86a-99ae-56d8-8e35-0680f23df53b",
+      "level": "high",
+      "logsource": {
+        "category": "process_creation",
+        "product": "linux"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Ocellus - Secret harvesting by the SSH probe"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Ocellus_3.yml",
+      "framework": "Ocellus",
+      "id": "2a8c8310-c0ac-5cb0-813f-e9c4b2e225a9",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Ocellus - User-Agent of the survey, the agents or the Expkit rules"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Ocellus_4.yml",
+      "framework": "Ocellus",
+      "id": "e99fae89-ae1c-5e70-a93f-a14f7825488a",
+      "level": "high",
+      "logsource": {
+        "category": "proxy"
+      },
+      "reason": "The analyzer does not accept proxy logs.",
+      "status": "unsupported",
+      "title": "Ocellus - Scan node talking to its console through the proxy"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Ocellus_5.yml",
+      "framework": "Ocellus",
+      "id": "8b0dd129-152c-5ce9-a4d2-e37823ac236d",
+      "level": "high",
+      "logsource": {
+        "category": "file_event",
+        "product": "linux"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Ocellus - Files of a scan node"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Ocellus_6.yml",
+      "framework": "Ocellus",
+      "id": "afcb911a-57c5-5bb0-9a18-1b778271be83",
+      "level": "medium",
+      "logsource": {
+        "product": "aws",
+        "service": "cloudtrail"
+      },
+      "reason": "The analyzer does not accept AWS CloudTrail logs.",
+      "status": "unsupported",
+      "title": "Ocellus - Multi-region inventory of an AWS account by the cloud key probe"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "OpenHack_1.yml",
+      "framework": "OpenHack",
+      "id": "fa33aceb-eb2e-5d03-ae47-4fc84b51ee72",
+      "level": "low",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "OpenHack - Tool run on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "OpenHack_2.yml",
+      "framework": "OpenHack",
+      "id": "1d77b4a3-6315-54d8-a412-99825a385e6d",
+      "level": "medium",
+      "logsource": {
+        "category": "dns"
+      },
+      "reason": "The analyzer does not accept DNS logs.",
+      "status": "unsupported",
+      "title": "OpenHack - Resolution of the install domain"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "OpenHack_3.yml",
+      "framework": "OpenHack",
+      "id": "e48a4737-060e-5f37-ac15-54828ab29d4f",
+      "level": "medium",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "OpenHack - Pentest engine started on a host (ph4 containers or modules)"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "OpenHack_4.yml",
+      "framework": "OpenHack",
+      "id": "2df1181e-d52f-54f9-92c9-fe099be69c9a",
+      "level": "high",
+      "logsource": {
+        "category": "file_event"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "OpenHack - ph4-proof proof file created on a server"
+    },
+    {
+      "adjusted_detection": {
+        "condition": "1 of selection_*",
+        "selection_probe": {
+          "cs-uri-stem|re": "/ph4-([0-9a-f]{10}|[0-9a-f]{8}/[0-9a-f]{8})$"
+        },
+        "selection_proof": {
+          "cs-uri-stem|contains": "ph4-proof-"
+        }
+      },
+      "family": "other",
+      "file": "OpenHack_5.yml",
+      "framework": "OpenHack",
+      "id": "09e8420f-5c6e-55c1-bf79-d1dca86add36",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Adjusted for execution only: the generic 'Mozilla/5.0 (compatible; security-assessment)' User-Agent branch was removed. The ph4 probe and proof-file branches still run. Original YAML kept.",
+      "status": "adjusted",
+      "title": "OpenHack - Mapping, probes or proof file in web server logs"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "OpenHack_6.yml",
+      "framework": "OpenHack",
+      "id": "3e8f8fcf-bd57-5ff7-8254-53c774cdc9d7",
+      "level": "medium",
+      "logsource": {
+        "category": "dns"
+      },
+      "reason": "The analyzer does not accept DNS logs.",
+      "status": "unsupported",
+      "title": "OpenHack - Telemetry and test mailbox domain lookups"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "OpenKritt_1.yml",
+      "framework": "open-kritt",
+      "id": "210a1868-f2a5-5d23-b332-f0627ccae11d",
+      "level": "low",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "open-kritt - Tool run on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "OperantMCP_1.yml",
+      "framework": "operant-mcp",
+      "id": "6033f4e2-4f6f-5d5f-8171-279eb1bad685",
+      "level": "medium",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "operant-mcp - Tool started on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "PHALANX_1.yml",
+      "framework": "PHALANX",
+      "id": "1e86bd4c-a221-5272-a7ad-4a2c694b542f",
+      "level": "medium",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "PHALANX - WordPress plugin enumeration with a truncated User-Agent"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "PHALANX_2.yml",
+      "framework": "PHALANX",
+      "id": "37476b3d-e443-5aa4-b099-ce1615591910",
+      "level": "high",
+      "logsource": {
+        "category": "process_creation",
+        "product": "linux"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "PHALANX - Tools started by the framework on a Linux host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Pencheff_1.yml",
+      "framework": "Pencheff",
+      "id": "2fb8fec9-a1d6-56bf-92a0-e98019d7d612",
+      "level": "medium",
+      "logsource": {
+        "category": "process_creation",
+        "product": "linux"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Pencheff - Pencheff agent started on a host (CLI, MCP server or interception proxy)"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Pencheff_2.yml",
+      "framework": "Pencheff",
+      "id": "489d9db2-4ad8-5671-a70a-6dbbb476e909",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Pencheff - Pencheff User-Agent or probe markers in web logs"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "PentAGI_1.yml",
+      "framework": "PentAGI",
+      "id": "0d9f02a8-5c0a-51eb-bc39-da04b5ab6b66",
+      "level": "medium",
+      "logsource": {
+        "category": "network_connection"
+      },
+      "reason": "The analyzer does not accept network-connection logs.",
+      "status": "unsupported",
+      "title": "PentAGI - Outbound connection from a server to the callback range 28000-29999"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "PentAGI_2.yml",
+      "framework": "PentAGI",
+      "id": "5ccb141a-57af-50b9-8da9-804e7a1a9695",
+      "level": "high",
+      "logsource": {
+        "category": "proxy"
+      },
+      "reason": "The analyzer does not accept proxy logs.",
+      "status": "unsupported",
+      "title": "PentAGI - Tool installed on an internal host (telemetry and installer)"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "PentAGI_3.yml",
+      "framework": "PentAGI",
+      "id": "640b3f67-d089-5de8-bb32-8c3943ee7822",
+      "level": "high",
+      "logsource": {
+        "category": "process_creation",
+        "product": "linux"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "PentAGI - Containers and images of the platform on a server"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "PentAGI_4.yml",
+      "framework": "PentAGI",
+      "id": "1b33cf88-7b42-5b2b-be8a-82f7d64587ce",
+      "level": "low",
+      "logsource": {
+        "category": "dns"
+      },
+      "reason": "The analyzer does not accept DNS logs.",
+      "status": "unsupported",
+      "title": "PentAGI - Public IP discovery then connection to the callback range"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Pentest-Swarm-AI_1.yml",
+      "framework": "Pentest-Swarm-AI",
+      "id": "a8aa2097-c89a-504c-a4bf-99a2fe05c2b7",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Pentest-Swarm-AI - Probe values of the tool in URLs"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Pentest-Swarm-AI_2.yml",
+      "framework": "Pentest-Swarm-AI",
+      "id": "00dbfc64-32bc-5494-95e9-1b5868239733",
+      "level": "medium",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Pentest-Swarm-AI - Burst of negative controls /nx-<hex>"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Pentest-Swarm-AI_3.yml",
+      "framework": "Pentest-Swarm-AI",
+      "id": "91d7ceb2-9c99-5e02-b9e8-f2077c75c777",
+      "level": "high",
+      "logsource": {
+        "category": "application",
+        "product": "webapp"
+      },
+      "reason": "The analyzer does not accept application web logs.",
+      "status": "unsupported",
+      "title": "Pentest-Swarm-AI - Account creation by an automatic playbook"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Pentest-Swarm-AI_4.yml",
+      "framework": "Pentest-Swarm-AI",
+      "id": "616142b0-6dd9-5a21-a1f0-8d91d0271e24",
+      "level": "high",
+      "logsource": {
+        "category": "proxy"
+      },
+      "reason": "The analyzer does not accept proxy logs.",
+      "status": "unsupported",
+      "title": "Pentest-Swarm-AI - Tool installed on an internal server"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "PentestAIAgents_1.yml",
+      "framework": "pentest-ai-agents",
+      "id": "67135575-9739-515d-93e6-75f515838cff",
+      "level": "medium",
+      "logsource": {
+        "category": "file_event"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "pentest-ai-agents - Offensive agent definitions dropped for Claude Code"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "PentestAI_1.yml",
+      "framework": "pentest-ai",
+      "id": "f2cf7a91-42ad-566b-bf8a-c7f727889150",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "pentest-ai - Signed scan in web logs"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "PentestAgentSuite_1.yml",
+      "framework": "Pentest Agent Suite",
+      "id": "88e0b6bf-d77b-5fad-827e-e2427d203577",
+      "level": "medium",
+      "logsource": {
+        "category": "process_creation",
+        "product": "linux"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Pentest Agent Suite - Stealth browsing server camofox started"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "PentestAgent_1.yml",
+      "framework": "PentestAgent",
+      "id": "6b5e05ca-3ccb-522a-b1f7-9696cbaac850",
+      "level": "medium",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Disabled because the rule matches an ordinary browser or generic scanner User-Agent and would false-positive on benign traffic. Original YAML kept.",
+      "status": "disabled",
+      "title": "PentestAgent - Truncated User-Agent of the Playwright browser"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "PentestAgent_2.yml",
+      "framework": "PentestAgent",
+      "id": "ebb09b29-9f2c-5556-aeb4-7a5699767038",
+      "level": "high",
+      "logsource": {
+        "category": "process_creation",
+        "product": "linux"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "PentestAgent - Agent or MCP server started on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "PentestAgent_3.yml",
+      "framework": "PentestAgent",
+      "id": "a1499c12-6ae6-52c3-bc78-e752caf5b3dd",
+      "level": "high",
+      "logsource": {
+        "category": "file_event",
+        "product": "linux"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "PentestAgent - Loot and session files"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "PentestAgent_4.yml",
+      "framework": "PentestAgent",
+      "id": "e0475a63-fdf5-59c3-9e42-22e075d3d888",
+      "level": "low",
+      "logsource": {
+        "category": "dns"
+      },
+      "reason": "The analyzer does not accept DNS logs.",
+      "status": "unsupported",
+      "title": "PentestAgent - Tavily web search from a server"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "PentestCode_1.yml",
+      "framework": "PentestCode",
+      "id": "c489f6fa-2223-5dc8-9444-3e81990b5adf",
+      "level": "high",
+      "logsource": {
+        "category": "proxy"
+      },
+      "reason": "The analyzer does not accept proxy logs.",
+      "status": "unsupported",
+      "title": "PentestCode - Agent started or User-Agent seen at the proxy"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "PentestCode_2.yml",
+      "framework": "PentestCode/generic",
+      "id": "6db906c2-2ca1-5c75-ad90-6cf50f0e430c",
+      "level": "medium",
+      "logsource": {
+        "product": "windows",
+        "service": "security"
+      },
+      "reason": "The analyzer accepts Windows Security 4624/4625 CSV only, not 4768 or 4776.",
+      "status": "unsupported",
+      "title": "PentestCode/generic - AS-REP roasting on the domain controller"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "PentestCopilot_1.yml",
+      "framework": "Pentest Copilot",
+      "id": "d3eeb5c7-6159-5701-991b-b7b820d2a45a",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Pentest Copilot - Own User-Agents in web logs"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "PentestGPT_1.yml",
+      "framework": "PentestGPT",
+      "id": "6d94619e-16bf-5b4b-aefe-c5f9dd2a67f7",
+      "level": "medium",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "PentestGPT - Command injection with IFS or input redirection in a parameter"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "PentestGPT_2.yml",
+      "framework": "PentestGPT",
+      "id": "c6f60426-c0d4-52f3-afea-93178e0148ee",
+      "level": "low",
+      "logsource": {
+        "category": "process_creation",
+        "product": "linux"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "PentestGPT - sudo -n -l on a server"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "PentestGPT_3.yml",
+      "framework": "PentestGPT",
+      "id": "9c0e9022-a80e-5abb-ac0d-760752fcaa30",
+      "level": "low",
+      "logsource": {
+        "category": "process_creation",
+        "product": "linux"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "PentestGPT - Reading of CTF-style flag files"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "PentestGPT_4.yml",
+      "framework": "PentestGPT v1.0",
+      "id": "7880257a-568f-5862-a7db-7288858e9dfb",
+      "level": "high",
+      "logsource": {
+        "category": "file_event",
+        "product": "linux"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "PentestGPT v1.0 - SSH key or cron job added by the account of a web service"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "PentestHarness_1.yml",
+      "framework": "Pentest Harness",
+      "id": "5a5af0b0-fc5a-5f70-b134-6ef7eb816aa7",
+      "level": "low",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Pentest Harness - Tool run on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "PentestHarness_2.yml",
+      "framework": "Pentest Harness",
+      "id": "e4663923-c8ae-589a-bfc2-3f839b3723ff",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Pentest Harness - Own User-Agent in web logs"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "PentestLLM_1.yml",
+      "framework": "PentestLLM",
+      "id": "2882cde6-8a2f-5051-a43f-33a48bb1a94e",
+      "level": "medium",
+      "logsource": {
+        "category": "proxy"
+      },
+      "reason": "The analyzer does not accept proxy logs.",
+      "status": "unsupported",
+      "title": "PentestLLM - Uncensored model gateway (proxy)"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "PentestLLM_2.yml",
+      "framework": "PentestLLM",
+      "id": "3d3f0b20-e518-577c-af70-2a76448c3a71",
+      "level": "high",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "PentestLLM - Redact Bridge launched on a workstation"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "PentestMCPKansal_1.yml",
+      "framework": "pentestMCP",
+      "id": "8c95eb0b-64e3-5d65-8c2a-ccd4ec063faf",
+      "level": "high",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "pentestMCP - Tool started on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "PentestMCP_1.yml",
+      "framework": "pentest-mcp",
+      "id": "e5bd08d3-7c88-55b7-85a5-08007932943e",
+      "level": "medium",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "pentest-mcp - Tool started on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "PentesterFlow_1.yml",
+      "framework": "PentesterFlow",
+      "id": "89046dab-3b39-5e7b-b170-47316baaa0fd",
+      "level": "medium",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "PentesterFlow - Agent started on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "PentesterFlow_2.yml",
+      "framework": "PentesterFlow",
+      "id": "ce3f0206-9285-5d98-b508-26e6761d1b96",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "PentesterFlow - Own User-Agent in web logs"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "PiXAgent_1.yml",
+      "framework": "PiX",
+      "id": "b0e42b52-2bd1-54b4-9d8a-a8b54e1d303c",
+      "level": "high",
+      "logsource": {
+        "category": "process_creation",
+        "product": "windows"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "PiX - Tools started from the PiX toolbox tree"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "PiXAgent_2.yml",
+      "framework": "PiX",
+      "id": "3f4f4e6b-c70d-52ef-948b-5464ebdfa9b7",
+      "level": "high",
+      "logsource": {
+        "category": "process_creation",
+        "product": "windows"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "PiX - PiX services and launchers on a Windows host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "PiXAgent_3.yml",
+      "framework": "PiX",
+      "id": "effc8610-3466-58ea-8911-ca24cd332846",
+      "level": "medium",
+      "logsource": {
+        "category": "file_event",
+        "product": "windows"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "PiX - Agent working files on a Windows host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Plumb_1.yml",
+      "framework": "Plumb",
+      "id": "f4d074dc-3172-5bb0-a659-8a14482d1957",
+      "level": "medium",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Plumb - Tool started on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Plumb_2.yml",
+      "framework": "Plumb",
+      "id": "13f33878-4d74-598a-bee3-47fc3ceb35b5",
+      "level": "low",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Plumb - Documentation reader in web server logs"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "artex",
+      "file": "Pojun_1.yml",
+      "framework": "Pojun",
+      "id": "704338a1-d1c2-500e-8fb7-615fd3d6eac9",
+      "level": "high",
+      "logsource": {
+        "category": "proxy"
+      },
+      "reason": "The analyzer does not accept proxy logs.",
+      "status": "unsupported",
+      "title": "Pojun - Update or proxy installation seen at the outbound proxy"
+    },
+    {
+      "adjusted_detection": {
+        "condition": "1 of selection_*",
+        "selection_bin": {
+          "Image|endswith": "/pojun"
+        },
+        "selection_image": {
+          "CommandLine|contains": "ghcr.io/chu0119/pojun"
+        }
+      },
+      "family": "artex",
+      "file": "Pojun_2.yml",
+      "framework": "Pojun",
+      "id": "d33b5020-658e-5935-8d40-f66bd96c9872",
+      "level": "medium",
+      "logsource": {
+        "category": "process_creation",
+        "product": "linux"
+      },
+      "reason": "Adjusted for execution only: the /mihomo branch was removed because mihomo is a general proxy client. The pojun binary and image branches still run. Original YAML kept.",
+      "status": "adjusted",
+      "title": "Pojun - Binary, image or mihomo core run on a server"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "artex",
+      "file": "Pojun_3.yml",
+      "framework": "Pojun/generic",
+      "id": "772ff55a-c847-5aa5-82ca-97ec7696d898",
+      "level": "low",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Disabled because the only selector is the ordinary Chrome 131 Windows User-Agent. The original rule file is kept unchanged.",
+      "status": "disabled",
+      "title": "Pojun/generic - Chrome 131 Windows without client hints headers"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Pwner_1.yml",
+      "framework": "pwner",
+      "id": "0873a4a9-08ca-59bf-8339-827c4697b7fd",
+      "level": "medium",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "pwner - Tool started on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "RAPTOR_1.yml",
+      "framework": "RAPTOR",
+      "id": "861a3291-d9c4-56f1-b61d-727ac0974516",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "RAPTOR - Web module in the logs"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "RAPTOR_2.yml",
+      "framework": "RAPTOR",
+      "id": "455d8081-9bdc-5269-8db0-bd4cbde20c2b",
+      "level": "medium",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "RAPTOR - User-Agent of the shared HTTP client in web logs"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "RapidDragon_1.yml",
+      "framework": "Rapid Dragon",
+      "id": "473cccd2-6803-5839-b042-26087e626c8f",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Rapid Dragon - Test markers in web logs"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "RapidDragon_2.yml",
+      "framework": "Rapid Dragon",
+      "id": "d29c7f72-c2da-52df-9ed5-87bee093da16",
+      "level": "medium",
+      "logsource": {
+        "category": "proxy"
+      },
+      "reason": "The analyzer does not accept proxy logs.",
+      "status": "unsupported",
+      "title": "Rapid Dragon - Tool present on our network (proxy)"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "RapidDragon_3.yml",
+      "framework": "Rapid Dragon",
+      "id": "c1f25ae1-439f-5117-97c6-30454a81aa29",
+      "level": "medium",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Rapid Dragon - Application started on a workstation"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "RatAgent_1.yml",
+      "framework": "rat",
+      "id": "6da7897d-0251-506f-b843-8d8c64a82df2",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "rat - Fixed markers in received requests"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "RatAgent_2.yml",
+      "framework": "rat",
+      "id": "03cab699-bfa4-5c57-a74e-5c3d7bb40868",
+      "level": "medium",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "rat - Tools started with rat's settings"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "RedAI_1.yml",
+      "framework": "RedAI",
+      "id": "86801bfa-196c-59a1-8c60-66ce1aba3b5c",
+      "level": "low",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "RedAI - Tool run on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "RedAgent_1.yml",
+      "framework": "RedAgent",
+      "id": "b08e7e3c-13ee-5b25-b15f-04cbacc65f45",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "RedAgent - User-Agent redagent-recon in web logs"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "RedAgent_2.yml",
+      "framework": "RedAgent",
+      "id": "ac04e05f-d438-5666-acfb-b7429629cf37",
+      "level": "medium",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "RedAgent - Harness started on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "RedAmon_1.yml",
+      "framework": "RedAmon",
+      "id": "967926a8-bf6d-57c7-abdb-cc4051e68079",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "RedAmon - User-Agent named after the tool"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "RedAmon_2.yml",
+      "framework": "RedAmon",
+      "id": "2fc0f182-cb61-5bbf-9c24-326c84cef549",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "RedAmon - Cache poisoning test (canary redamon-poc.invalid or parameter rdmncb)"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "RedAmon_3.yml",
+      "framework": "RedAmon",
+      "id": "e5d39429-8d72-5e9f-b520-beb97c592db6",
+      "level": "high",
+      "logsource": {
+        "category": "process_creation",
+        "product": "linux"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "RedAmon - Platform installed by an intruder (containers redamon-*)"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "RedAmon_4.yml",
+      "framework": "RedAmon",
+      "id": "8cf90d3b-61d6-5fc8-bffb-3c408eadc6cd",
+      "level": "medium",
+      "logsource": {
+        "category": "proxy"
+      },
+      "reason": "The analyzer does not accept proxy logs.",
+      "status": "unsupported",
+      "title": "RedAmon - LLM calls or version check from an internal host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "RedAmon_5.yml",
+      "framework": "RedAmon",
+      "id": "6e0deb62-d04f-5e33-a9e5-87950d59b348",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "RedAmon - Control HTTP method RDMNNOOP"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "RedCell_1.yml",
+      "framework": "REDCELL/generic",
+      "id": "4b084e06-3c5d-5eec-a85e-fa83232b758f",
+      "level": "high",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "REDCELL/generic - chisel client in reverse SOCKS mode"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "RedCell_2.yml",
+      "framework": "REDCELL",
+      "id": "5b900a93-ddfb-5e43-857a-c0c0d0e338b5",
+      "level": "high",
+      "logsource": {
+        "category": "process_creation",
+        "product": "linux"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "REDCELL - Platform images run on a server"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "RedCell_3.yml",
+      "framework": "REDCELL",
+      "id": "ef496a10-2140-5daa-9cf9-ead321fe8e1b",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "REDCELL - REDCELL planning reconnaissance User-Agent in web logs"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "RedRun_1.yml",
+      "framework": "red-run",
+      "id": "86a90d8d-a710-5649-b7c1-a2a8c453fcb3",
+      "level": "medium",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "red-run - Tool started on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "RedStrikeAI_1.yml",
+      "framework": "RedStrike AI",
+      "id": "6de2882f-bf55-5f5a-a63a-fd961439eca2",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "RedStrike AI - rs_http User-Agent"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "RedStrikeAI_2.yml",
+      "framework": "RedStrike AI",
+      "id": "cddab16b-0603-5ed0-a103-93caf1ea5921",
+      "level": "high",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "RedStrike AI - Framework started on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "RedteamAgent_1.yml",
+      "framework": "RedteamAgent",
+      "id": "2bd6ce2e-d88e-5188-8eaf-8974fe886462",
+      "level": "medium",
+      "logsource": {
+        "category": "process_creation",
+        "product": "linux"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "RedteamAgent - Redteam Orchestrator or the tool containers started on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Rhodawk_1.yml",
+      "framework": "Rhodawk Bounty Hunter",
+      "id": "daf60d70-b884-5882-b8ed-c5224286306c",
+      "level": "medium",
+      "logsource": {
+        "category": "process_creation",
+        "product": "linux"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Rhodawk Bounty Hunter - Start of the agent, the MCP server or the password spraying tools on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Rhodawk_2.yml",
+      "framework": "Rhodawk Bounty Hunter",
+      "id": "5819c231-c2a8-5f88-8198-a014c4d24066",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Rhodawk Bounty Hunter - User-Agents, upload canary file and password spraying in web logs"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Rook_1.yml",
+      "framework": "Rook",
+      "id": "5ea904c1-79a8-5363-b5e8-3b58169c74b0",
+      "level": "medium",
+      "logsource": {
+        "category": "process_creation",
+        "product": "macos"
+      },
+      "reason": "The analyzer does not accept macOS process logs.",
+      "status": "unsupported",
+      "title": "Rook - App started on a macOS workstation"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Rook_2.yml",
+      "framework": "Rook",
+      "id": "0af33237-9162-5f98-a37b-45667840afa9",
+      "level": "low",
+      "logsource": {
+        "category": "proxy"
+      },
+      "reason": "The analyzer does not accept proxy logs.",
+      "status": "unsupported",
+      "title": "Rook - Download of the refusal-free model"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "SKYLORD_1.yml",
+      "framework": "SKYLORD",
+      "id": "2c0c1999-4001-5904-b36a-a14b318638a2",
+      "level": "high",
+      "logsource": {
+        "category": "process_creation",
+        "product": "linux"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "SKYLORD - gs-netcat beacon dropped in /dev/shm (.gsnc) or started with GSOCKET_ARGS"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "SKYLORD_2.yml",
+      "framework": "SKYLORD",
+      "id": "3c3d5ae1-4696-5aa9-baeb-e77a4583ecfb",
+      "level": "high",
+      "logsource": {
+        "category": "process_creation",
+        "product": "linux"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "SKYLORD - Commands run over SSH with the tool markers (KEY_INSTALLED, UPLOAD_OK, BEACON_OK, LP_REMOVED, ---SUDO---)"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "SKYLORD_3.yml",
+      "framework": "SKYLORD",
+      "id": "ca6162ff-596f-5622-bb39-a80532b48806",
+      "level": "high",
+      "logsource": {
+        "category": "process_creation",
+        "product": "linux"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "SKYLORD - Trace removal on a Linux host (mount of /dev/shm over /proc, LOGCLEAN_OK, STOMP_OK, SHRED_OK, HIDE_OK markers)"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "SKYLORD_4.yml",
+      "framework": "SKYLORD",
+      "id": "52d8b552-1100-58ea-abf3-e7e485dbd8e8",
+      "level": "medium",
+      "logsource": {
+        "category": "process_creation",
+        "product": "linux"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "SKYLORD - cobra-mcp.js MCP server, SKYLORD console or mkegg.sh generator started on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "SKYLORD_5.yml",
+      "framework": "SKYLORD",
+      "id": "9ff388ef-c641-5ed0-bdd0-a1686cdfe161",
+      "level": "high",
+      "logsource": {
+        "category": "proxy"
+      },
+      "reason": "The analyzer does not accept proxy logs.",
+      "status": "unsupported",
+      "title": "SKYLORD - Model call in shroud mode (codename User-Agent)"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Sage_1.yml",
+      "framework": "Sage (Mythic)",
+      "id": "a61313e5-4b6c-5a45-804f-22aa1b741e09",
+      "level": "low",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Sage (Mythic) - Tool run on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "SapperV2_1.yml",
+      "framework": "sapper-v2",
+      "id": "75e519ef-41b5-596c-b8ef-1e4a5c9f6740",
+      "level": "low",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "sapper-v2 - Tool run on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "artex",
+      "file": "ScopeWeaver_1.yml",
+      "framework": "ScopeWeaver",
+      "id": "d510c165-d06a-5a30-99c4-d804f3e1edfe",
+      "level": "high",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "ScopeWeaver - Tool run on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "artex",
+      "file": "ScopeWeaver_2.yml",
+      "framework": "ScopeWeaver",
+      "id": "05f0eb97-4e4c-5b83-9f25-10071023e5fc",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "ScopeWeaver - Tool update seen by the proxy in web logs"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "SecSkills_1.yml",
+      "framework": "SecSkills",
+      "id": "fe2d04de-f82d-5025-8ab8-17ddf8b500bb",
+      "level": "low",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "SecSkills - Tool started on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "SecurityAgentKit_1.yml",
+      "framework": "Security Agent Kit",
+      "id": "5dd6143d-2b28-5d10-9a55-79320b0feec8",
+      "level": "medium",
+      "logsource": {
+        "category": "process_creation",
+        "product": "linux"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Security Agent Kit - RiskVoid Security Agent Kit stack started on a host (rvkit, kali-mcp, console)"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "SecurityAgentKit_2.yml",
+      "framework": "Security Agent Kit",
+      "id": "8270fc18-e312-56c1-b3b6-5fa048cc2a87",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Security Agent Kit - Fixed RiskVoid Security Agent Kit User-Agent in web logs"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Shannon_1.yml",
+      "framework": "Shannon",
+      "id": "62ad696d-22b9-5339-9405-e6c4fb0b0c7e",
+      "level": "low",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Disabled because the rule matches an ordinary browser or generic scanner User-Agent and would false-positive on benign traffic. Original YAML kept.",
+      "status": "disabled",
+      "title": "Shannon - Stealth browser with a frozen fingerprint (Chrome 124 X11)"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Shannon_2.yml",
+      "framework": "Shannon",
+      "id": "25476373-797c-5a1c-8417-bd6414406535",
+      "level": "high",
+      "logsource": {
+        "category": "process_creation",
+        "product": "linux"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Shannon - Tool installed by an intruder (worker and Temporal containers)"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Shannon_3.yml",
+      "framework": "Shannon",
+      "id": "5a179054-0ef6-5c22-a358-8e7fa7161b4d",
+      "level": "medium",
+      "logsource": {
+        "category": "proxy"
+      },
+      "reason": "The analyzer does not accept proxy logs.",
+      "status": "unsupported",
+      "title": "Shannon - Download of the tool from a server"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Shx_1.yml",
+      "framework": "shx",
+      "id": "285fddc3-b4ee-5504-ae45-f66ed483ecd9",
+      "level": "high",
+      "logsource": {
+        "category": "process_creation",
+        "product": "linux"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "shx - Arsenal tools started from /tmp/.shx-"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Shx_2.yml",
+      "framework": "shx",
+      "id": "a3bd4372-54bd-5241-b20a-ff90cfffefa7",
+      "level": "high",
+      "logsource": {
+        "category": "process_creation",
+        "product": "windows"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "shx - Arsenal tools on Windows"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Shx_3.yml",
+      "framework": "shx",
+      "id": "8c39f6aa-8564-599e-a1e2-42f1cbfdeee5",
+      "level": "high",
+      "logsource": {
+        "category": "file_event",
+        "product": "linux"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "shx - Files dropped under /tmp/.shx-"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Shx_4.yml",
+      "framework": "shx",
+      "id": "9742f258-b8af-5352-b6d4-715ae8c34d1c",
+      "level": "medium",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "shx - Handler started on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "StrikeAgentAtkBrain_1.yml",
+      "framework": "StrikeAgent AtkBrain-Flash",
+      "id": "d90e542c-005d-5d61-8029-76f5d54497c4",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "StrikeAgent AtkBrain-Flash - Probe User-Agent"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "StrikeAgentAtkBrain_2.yml",
+      "framework": "StrikeAgent AtkBrain-Flash",
+      "id": "d6e2bec6-6d8f-526a-abe1-46c28d8219ef",
+      "level": "high",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "StrikeAgent AtkBrain-Flash - Platform launched on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Strix_1.yml",
+      "framework": "Strix",
+      "id": "6f737aa5-2d3f-5d80-9c15-190e9ee1f7d2",
+      "level": "medium",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Strix - Probe git/2.43.0 on info/refs before the scan"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Strix_2.yml",
+      "framework": "Strix",
+      "id": "caf9ee4b-0e82-5392-9c7f-6a5165f64d7e",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Strix - Canary strix-nfkc in a request"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Strix_3.yml",
+      "framework": "Strix",
+      "id": "9cb03bd3-4ae8-541f-876f-89b16c95201b",
+      "level": "high",
+      "logsource": {
+        "category": "process_creation",
+        "product": "linux"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Strix - Sandbox started on a server (intruder pivoting)"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Strix_4.yml",
+      "framework": "Strix",
+      "id": "15719a02-ec56-5a60-a75e-ef6d4ca4f4b8",
+      "level": "high",
+      "logsource": {
+        "category": "proxy"
+      },
+      "reason": "The analyzer does not accept proxy logs.",
+      "status": "unsupported",
+      "title": "Strix - Telemetry and vendor services from a server"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Strix_5.yml",
+      "framework": "Strix",
+      "id": "5592f501-79f2-521e-9fee-d77d049a5305",
+      "level": "medium",
+      "logsource": {
+        "category": "dns"
+      },
+      "reason": "The analyzer does not accept DNS logs.",
+      "status": "unsupported",
+      "title": "Strix - interactsh OAST callback resolved by an internal server"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Syd_1.yml",
+      "framework": "Syd",
+      "id": "f01e374e-6de4-5cdb-a76a-d79c381b2b71",
+      "level": "low",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Syd - Tool started on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "T3MP3ST_1.yml",
+      "framework": "T3MP3ST",
+      "id": "45975843-552b-5bb4-bf13-58dd03be4daa",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "T3MP3ST - Own User-Agents in web logs"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "TokensToDollars_1.yml",
+      "framework": "tokens-to-dollars",
+      "id": "aa793443-dc8d-5b9c-b0dc-b7c49c2b7669",
+      "level": "medium",
+      "logsource": {
+        "category": "process_creation",
+        "product": "linux"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "tokens-to-dollars - Tool components started on a host (wrap, change-detect, egress proxy, MCP server, t2d CLI)"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "TokensToDollars_2.yml",
+      "framework": "tokens-to-dollars",
+      "id": "b6f25972-cf09-5a63-ab73-b966d3bd1e40",
+      "level": "high",
+      "logsource": {
+        "category": "process_creation",
+        "product": "linux"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "tokens-to-dollars - Autonomous relentless loop (codex exec restarted without a human, open network access)"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "TokensToDollars_3.yml",
+      "framework": "tokens-to-dollars",
+      "id": "216a0df3-6c21-5b9d-a545-86be0e405a3b",
+      "level": "medium",
+      "logsource": {
+        "category": "proxy"
+      },
+      "reason": "The analyzer does not accept proxy logs.",
+      "status": "unsupported",
+      "title": "tokens-to-dollars - Tool traffic seen at the egress proxy (tokens-to-dollars-* User-Agents or t2d-analytics telemetry)"
+    },
+    {
+      "adjusted_detection": {
+        "condition": "selection",
+        "selection": {
+          "cs-user-agent|contains|all": [
+            "Chrome/110.0.2357.130",
+            "Mac OS X 12_12_3"
+          ]
+        }
+      },
+      "family": "other",
+      "file": "VibePentest_1.yml",
+      "framework": "Vibe Pentest",
+      "id": "d71f23b8-9962-526c-8aad-18f60f21a91b",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Adjusted for execution only: both User-Agent fragments must be present. The original rule matched either fragment alone, and Chrome/110.0.2357.130 is not unique. Original YAML kept.",
+      "status": "adjusted",
+      "title": "Vibe Pentest - Own User-Agents in web logs"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Vigilo_1.yml",
+      "framework": "Vigilo",
+      "id": "8ea0d364-09ef-5c8a-af18-807d667a2381",
+      "level": "medium",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Vigilo - Preliminary probe in web logs"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Villager_1.yml",
+      "framework": "Villager",
+      "id": "9478f82f-ae38-578a-acc2-d7124c8d9a02",
+      "level": "high",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Villager - Orchestrator started on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Villager_2.yml",
+      "framework": "Villager",
+      "id": "ccfae2e6-9433-535f-bcfa-09f186afdea1",
+      "level": "high",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Villager - Kali container of the driver"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Viper_1.yml",
+      "framework": "Viper",
+      "id": "9390e9a9-f7c3-5624-8059-973916173889",
+      "level": "high",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Viper - Platform installed on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Viper_2.yml",
+      "framework": "Viper",
+      "id": "98387662-165d-576d-86e5-1958f35dbdcf",
+      "level": "low",
+      "logsource": {
+        "category": "dns"
+      },
+      "reason": "The analyzer does not accept DNS logs.",
+      "status": "unsupported",
+      "title": "Viper - Resolution of the vendor domain"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Virga_1.yml",
+      "framework": "Virga",
+      "id": "fb1bed8b-4919-57b5-8a26-ba881726db99",
+      "level": "low",
+      "logsource": {
+        "category": "file_event"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Virga - Local model file written on a server"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Virga_2.yml",
+      "framework": "Virga",
+      "id": "43f4d3e0-7784-5a00-8b57-70531fdd3309",
+      "level": "medium",
+      "logsource": {
+        "category": "proxy"
+      },
+      "reason": "The analyzer does not accept proxy logs.",
+      "status": "unsupported",
+      "title": "Virga - Default truncated User-Agent of the implant going out"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "VulnBot_1.yml",
+      "framework": "VulnBot",
+      "id": "b0040b59-936d-58d7-adbc-a9de23d9f303",
+      "level": "low",
+      "logsource": {
+        "category": "file_event",
+        "product": "linux"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "VulnBot - Creation of .hushlogin or /etc/legal on a Linux machine"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "VulnBot_2.yml",
+      "framework": "VulnBot",
+      "id": "7a0819ea-fb7f-5e66-9e44-537ae7e5e4a5",
+      "level": "low",
+      "logsource": {
+        "category": "file_delete",
+        "product": "linux"
+      },
+      "reason": "The analyzer does not accept file-delete logs.",
+      "status": "unsupported",
+      "title": "VulnBot - Deletion of /etc/motd or /etc/update-motd.d"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "VulnBot_3.yml",
+      "framework": "VulnBot",
+      "id": "1ee39898-be81-5f04-97fd-434d763e5519",
+      "level": "informational",
+      "logsource": {
+        "product": "zeek",
+        "service": "conn"
+      },
+      "reason": "The analyzer does not accept Zeek connection logs.",
+      "status": "unsupported",
+      "title": "VulnBot - Scan of every port at maximum rate"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "VulnBot_4.yml",
+      "framework": "VulnBot",
+      "id": "1b0ae79b-d715-5a2d-9737-d2559998f3be",
+      "level": "low",
+      "logsource": {
+        "product": "zeek",
+        "service": "http"
+      },
+      "reason": "The analyzer does not accept Zeek HTTP logs.",
+      "status": "unsupported",
+      "title": "VulnBot - Default Kali web scanner User-Agent"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "VulnClaw_1.yml",
+      "framework": "VulnClaw",
+      "id": "7f9cf54b-7b67-5822-b97d-3f5f9986545a",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "VulnClaw - User-Agent VulnClaw- in web logs"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "VulnClaw_2.yml",
+      "framework": "VulnClaw",
+      "id": "d6376e7b-2d2e-53ec-abe2-afa96ad6f351",
+      "level": "medium",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "VulnClaw - Agent started on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "VulnHunterCapitalOne_1.yml",
+      "framework": "VulnHunter Capital One",
+      "id": "267c9270-d31d-5206-88b1-84e8fc0fb278",
+      "level": "medium",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "VulnHunter Capital One - Skills or batch scanner started on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "VulnHunterCapitalOne_2.yml",
+      "framework": "VulnHunter Capital One",
+      "id": "7db16356-b528-561c-aee8-ce7cf1859f17",
+      "level": "low",
+      "logsource": {
+        "category": "file_event"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "VulnHunter Capital One - Skills installed or results directory created"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "VulnHunterClouditera_1.yml",
+      "framework": "VulnHunter Clouditera",
+      "id": "80760af4-8746-5fdb-8c3f-8c8fb70c66b5",
+      "level": "medium",
+      "logsource": {
+        "category": "process_creation",
+        "product": "linux"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "VulnHunter Clouditera - Audit engine started on a Linux server"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "VulnHunterClouditera_2.yml",
+      "framework": "VulnHunter Clouditera",
+      "id": "47dd9f74-b9ba-5c1b-b203-2e6efc73e4a8",
+      "level": "medium",
+      "logsource": {
+        "category": "file_event",
+        "product": "linux"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "VulnHunter Clouditera - Platform files on a Linux server"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "VulneratorAI_1.yml",
+      "framework": "Vulnerator AI",
+      "id": "5563fc52-0aea-592a-8d74-016be1166804",
+      "level": "high",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Vulnerator AI - Stack images run on a server"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "VulneratorAI_2.yml",
+      "framework": "Vulnerator AI",
+      "id": "9367af12-43e1-5c87-a026-62c0f7cc0912",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Vulnerator AI - Fixed User-Agent VulneratorAI"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "artex",
+      "file": "WSARTEX_1.yml",
+      "framework": "WSARTEX",
+      "id": "b1770961-1458-5ad7-a9e7-041eb129dc40",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "WSARTEX - Own User-Agents in web logs"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Watchtower_1.yml",
+      "framework": "Watchtower",
+      "id": "73053208-a160-5d63-9be4-caa80ac06ad3",
+      "level": "medium",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Watchtower - Agent started on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Watchtower_2.yml",
+      "framework": "Watchtower",
+      "id": "82ae3a68-a2c4-58d2-8fda-4c8c37ee3a22",
+      "level": "medium",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Watchtower - Fixed sqlmap command line"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "WebKiller_1.yml",
+      "framework": "WebKiller",
+      "id": "a637a875-3dd7-5694-b27f-d60796c38cce",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "WebKiller - User-Agent WebKiller/3.0 in web logs"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "WolfShell_1.yml",
+      "framework": "WolfShell",
+      "id": "4723db2d-4d8f-5841-b63e-a23b963d7098",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Disabled because the rule matches an ordinary browser or generic scanner User-Agent and would false-positive on benign traffic. Original YAML kept.",
+      "status": "disabled",
+      "title": "WolfShell - User-Agent of the wshell.exe client in web logs"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "WolfShell_2.yml",
+      "framework": "WolfShell",
+      "id": "b5611a83-3c76-5068-831d-a1c0a469d6a9",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "WolfShell - Call to a WolfShell webshell by its default name"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "WolfShell_3.yml",
+      "framework": "WolfShell",
+      "id": "df4734ee-8b9d-53b6-b15a-5229d4839294",
+      "level": "critical",
+      "logsource": {
+        "category": "process_creation",
+        "product": "windows"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "WolfShell - Default webshell written from a command line"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "WolfShell_4.yml",
+      "framework": "WolfShell",
+      "id": "cb35a32e-eef0-5310-a73c-da8d6066d556",
+      "level": "high",
+      "logsource": {
+        "category": "process_creation",
+        "product": "windows"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "WolfShell - Direct backdoor wolf.exe or wolf.ps1"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "WolfShell_5.yml",
+      "framework": "WolfShell",
+      "id": "1cb810a5-fd00-5ae9-8abb-6a32f81fb812",
+      "level": "high",
+      "logsource": {
+        "category": "ps_script",
+        "product": "windows"
+      },
+      "reason": "The analyzer does not accept PowerShell script-block logs.",
+      "status": "unsupported",
+      "title": "WolfShell - Webshell code in a PowerShell script block"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "WolfShell_6.yml",
+      "framework": "WolfShell",
+      "id": "a8117603-56a6-5680-92cd-885efb840048",
+      "level": "high",
+      "logsource": {
+        "category": "process_creation",
+        "product": "windows"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "WolfShell - Client or MCP server started on a Windows host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "WolfShell_7.yml",
+      "framework": "WolfShell",
+      "id": "23f7612e-f048-55c9-aa99-8e19015c7506",
+      "level": "high",
+      "logsource": {
+        "category": "file_event",
+        "product": "windows"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "WolfShell - Creation of a WolfShell webshell under its default name"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "WormXGPT_1.yml",
+      "framework": "WormXGPT",
+      "id": "ec3325d8-1289-519c-bee9-bea357bbb355",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "WormXGPT - Own User-Agents in web logs"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Xalgorix_1.yml",
+      "framework": "Xalgorix",
+      "id": "3114584e-b40f-5e51-a4ca-3d94a988f6dd",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Xalgorix - Verifier tokens in web requests"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Xalgorix_2.yml",
+      "framework": "Xalgorix",
+      "id": "7f74acb5-3d2c-5616-84e3-1cd576768ae4",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Xalgorix - PHP code in the User-Agent (log poisoning)"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Xalgorix_3.yml",
+      "framework": "Xalgorix",
+      "id": "324e49f2-60a5-510c-ad23-29eb2c220a39",
+      "level": "high",
+      "logsource": {
+        "category": "proxy"
+      },
+      "reason": "The analyzer does not accept proxy logs.",
+      "status": "unsupported",
+      "title": "Xalgorix - Tool installed by an intruder (characteristic outbound traffic)"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Xalgorix_4.yml",
+      "framework": "Xalgorix",
+      "id": "84f57b57-334c-5f59-94e0-213ec35fc2da",
+      "level": "high",
+      "logsource": {
+        "category": "process_creation",
+        "product": "linux"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Xalgorix - Binary or image started on a server"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Xalgorix_5.yml",
+      "framework": "Xalgorix",
+      "id": "649685be-90ed-5515-96bb-b651d9487a20",
+      "level": "high",
+      "logsource": {
+        "category": "network_connection",
+        "product": "linux"
+      },
+      "reason": "The analyzer does not accept network-connection logs.",
+      "status": "unsupported",
+      "title": "Xalgorix - Console listening on port 9137"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "artex",
+      "file": "YueLuo_1.yml",
+      "framework": "YUELuo",
+      "id": "3007f00d-52a8-5f75-b57f-ba940a6cd730",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "YUELuo - Own User-Agents in web logs"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "artex",
+      "file": "YueLuo_2.yml",
+      "framework": "YUELuo",
+      "id": "4fae5105-2d6f-5ccc-80a8-e566dc931b8d",
+      "level": "high",
+      "logsource": {
+        "product": "windows",
+        "service": "security"
+      },
+      "reason": "The analyzer accepts Windows Security 4624/4625 CSV only, not 4768 or 4776.",
+      "status": "unsupported",
+      "title": "YUELuo - Kerberos AS-REQ without pre-authentication and without options (asrep_roast)"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "artex",
+      "file": "YueLuo_3.yml",
+      "framework": "YUELuo",
+      "id": "d49a3a8f-5aef-5c26-b481-f9451b712bea",
+      "level": "high",
+      "logsource": {
+        "category": "dns"
+      },
+      "reason": "The analyzer does not accept DNS logs.",
+      "status": "unsupported",
+      "title": "YUELuo - baseline DNS resolutions of subdomain_probe and ssrf_probe"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "artex",
+      "file": "YueLuo_4.yml",
+      "framework": "YUELuo",
+      "id": "08555b3e-4ca7-57d8-9ddf-57cae390d145",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "YUELuo - waf_probe and ssrf_probe baseline values in URIs"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "artex",
+      "file": "YueLuo_5.yml",
+      "framework": "YUELuo",
+      "id": "83c2453c-5396-5a3a-ada5-a5a9cb125369",
+      "level": "high",
+      "logsource": {
+        "product": "windows",
+        "service": "security"
+      },
+      "reason": "The analyzer accepts Windows Security 4624/4625 CSV only, not 4768 or 4776.",
+      "status": "unsupported",
+      "title": "YUELuo - NTLM authentication from workstation YCODE (smb_check)"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "Z3r0_1.yml",
+      "framework": "Z3r0",
+      "id": "c15eeef8-812c-596f-ad17-018af24d54f9",
+      "level": "high",
+      "logsource": {
+        "category": "file_event"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Z3r0 - Configuration files of the workbench on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "ZenAIPentest_1.yml",
+      "framework": "Zen-AI-Pentest",
+      "id": "6bb1e5b1-3e36-537e-8a34-b5418076fc5b",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Zen-AI-Pentest - Own User-Agents in web logs"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "ZenAIPentest_2.yml",
+      "framework": "Zen-AI-Pentest",
+      "id": "dacf4728-e464-5a22-9192-6032066d5284",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "Zen-AI-Pentest - User-Agent of the API test module"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "ZeroSecurity_1.yml",
+      "framework": "0security",
+      "id": "e5796205-eb81-5568-8388-68b609b4ce91",
+      "level": "low",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "0security - Tool run on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "ZimZilla_1.yml",
+      "framework": "ZimZilla",
+      "id": "08699a1b-1c40-589b-9898-90e22fc14f40",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "ZimZilla - User-Agent zimzilla-scope-validator in web logs"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "ZimZilla_2.yml",
+      "framework": "ZimZilla",
+      "id": "5fcac8ac-b2aa-5d35-914d-a169963848c1",
+      "level": "medium",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "ZimZilla - Agent started on a host"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "anymous_1.yml",
+      "framework": "anymous",
+      "id": "2aa6598e-e798-5ab9-a709-2558161d4a52",
+      "level": "medium",
+      "logsource": {
+        "category": "process_creation"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "anymous - anymous agent started on a host (npm binary, desktop application or HUD)"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "anymous_2.yml",
+      "framework": "anymous",
+      "id": "10086dc8-7814-5860-bb6b-44db37eae3db",
+      "level": "medium",
+      "logsource": {
+        "category": "proxy"
+      },
+      "reason": "The analyzer does not accept proxy logs.",
+      "status": "unsupported",
+      "title": "anymous - Outbound anymous User-Agent to model providers, search or GitHub"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "anymous_3.yml",
+      "framework": "anymous",
+      "id": "4e70933d-9eab-5321-8499-eb16bde8709a",
+      "level": "high",
+      "logsource": {
+        "category": "process_creation",
+        "product": "windows"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "anymous - Windows screen control by the computer tool (encoded PowerShell started by anymous)"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "c0mr4de_1.yml",
+      "framework": "c0mr4de",
+      "id": "7f2d41b8-9ef4-527b-9268-1ffa3838cb65",
+      "level": "medium",
+      "logsource": {
+        "category": "process_creation",
+        "product": "linux"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "c0mr4de - c0mr4de agent started on a host (Python module, web interface or MCP server)"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "hackingBuddyGPT_1.yml",
+      "framework": "hackingBuddyGPT",
+      "id": "d4cff58e-fc76-5264-b25d-f5dc4d3399fc",
+      "level": "critical",
+      "logsource": {
+        "product": "linux"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "hackingBuddyGPT - Command markers __CMDSTART_ / __CMDEND_"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "hackingBuddyGPT_2.yml",
+      "framework": "hackingBuddyGPT",
+      "id": "4c96c10f-1093-5519-8248-ac1055dd8577",
+      "level": "informational",
+      "logsource": {
+        "category": "process_creation",
+        "product": "linux"
+      },
+      "reason": "Disabled because the rule matches any execution of `id -u`, including ordinary administration. The original rule file is kept unchanged.",
+      "status": "disabled",
+      "title": "hackingBuddyGPT - Execution of id -u"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "hackingBuddyGPT_3.yml",
+      "framework": "hackingBuddyGPT",
+      "id": "8823822b-a4f5-5ada-a7bc-2cf5a3d55a2b",
+      "level": "high",
+      "logsource": {
+        "category": "process_creation",
+        "product": "linux"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "hackingBuddyGPT - Download and run of lse.sh with the arguments of the tool"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "hackingBuddyGPT_4.yml",
+      "framework": "hackingBuddyGPT",
+      "id": "33535c54-5280-544b-bb66-0cd2f04161c5",
+      "level": "medium",
+      "logsource": {
+        "product": "windows",
+        "service": "system"
+      },
+      "reason": "The analyzer does not accept Windows System event logs.",
+      "status": "unsupported",
+      "title": "hackingBuddyGPT - PsExec service (PAExec) installed remotely"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "offsecbrowser_1.yml",
+      "framework": "offsec-browser",
+      "id": "3ead8dd2-3338-5585-a6ac-fbbc4395b9ac",
+      "level": "medium",
+      "logsource": {
+        "category": "file_event",
+        "product": "linux"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "offsec-browser - offsec-browser MCP server started on a host (~/.local/share/offsec-browser folder)"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "osm_1.yml",
+      "framework": "osm",
+      "id": "3d878869-eda9-54dc-a7f9-6052ee555068",
+      "level": "medium",
+      "logsource": {
+        "category": "process_creation",
+        "product": "linux"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "osm - osm agent started on a host (bwrap then prlimit with osm limits)"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "osm_2.yml",
+      "framework": "osm",
+      "id": "e80d60fe-d37b-581a-9486-20bc97502bd4",
+      "level": "high",
+      "logsource": {
+        "category": "webserver"
+      },
+      "reason": "Supported by the local analyzer.",
+      "status": "executable",
+      "title": "osm - Request replayed by the agent (osm User-Agent)"
+    },
+    {
+      "adjusted_detection": null,
+      "family": "other",
+      "file": "osm_3.yml",
+      "framework": "osm",
+      "id": "e1ecc5be-afcd-5f14-970d-0c8db2a54ba6",
+      "level": "high",
+      "logsource": {
+        "category": "proxy"
+      },
+      "reason": "The analyzer does not accept proxy logs.",
+      "status": "unsupported",
+      "title": "osm - Passive reconnaissance from an internal host (osm-recon User-Agent)"
+    }
+  ],
+  "source": "offensive.agency"
+}

@@ -1,0 +1,21 @@
+title: Client identity disagrees with other HTTP headers
+id: 8c1a0d2e-4b77-4f1a-9c3e-a7e1b08a0008
+status: experimental
+description: Docker-Client User-Agent with zstd, or curl User-Agent with Accept-Encoding identity.
+author: ARTEX Detection Pack
+date: 2026-12-27
+references:
+  - https://jamesbrine.com.au/intel/artex/
+logsource:
+  category: proxy
+detection:
+  docker_python:
+    c-useragent|startswith: 'Docker-Client/'
+    c-accept-encoding|contains: 'zstd'
+  curl_python:
+    c-useragent|startswith: 'curl/'
+    c-accept-encoding|contains: 'identity'
+  condition: docker_python or curl_python
+falsepositives:
+  - Custom scripts that borrow a User-Agent
+level: medium

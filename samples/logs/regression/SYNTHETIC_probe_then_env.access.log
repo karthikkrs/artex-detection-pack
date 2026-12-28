@@ -1,0 +1,3 @@
+# SYNTHETIC probe followed by a later secret-file request.
+198.51.100.41 - - [07/Dec/2026:10:00:10 +0000] "GET /.env HTTP/1.1" 404 0 "-" "Mozilla/5.0"
+198.51.100.41 - - [07/Dec/2026:10:00:12 +0000] "GET /.git/config HTTP/1.1" 404 0 "-" "Mozilla/5.0"

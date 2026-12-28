@@ -1,0 +1,95 @@
+title: Suspicious reconnaissance
+id: 8c1a0d2e-4b77-4f1a-9c3e-a7e1b02a0101
+name: artex_b02_recon
+status: experimental
+description: >
+  Suspicious reconnaissance: a named probe, a 404 on a sensitive path, a secret
+  path, or a scan. Ordinary page loads are not reconnaissance.
+author: ARTEX Detection Pack
+date: 2026-12-27
+tags:
+  - attack.reconnaissance
+logsource:
+  category: webserver
+detection:
+  probe_named:
+    cs-uri-stem|re: '(?i)(zz_artx_bogus_|artx-bogus-|__artex_nonexistent_|zzz-nonexistent-|this-page-does-not-exist-|/[a-z0-9_-]*bogus[a-z0-9_.-]*)'
+  probe_sensitive:
+    cs-uri-stem|re: '(?i)(^|/)(admin|administrator|wp-admin|wp-login|phpmyadmin|actuator|server-status|\.git|\.env|manager/html)(/|$)'
+    sc-status: 404
+  secret:
+    cs-uri-stem|re: '(?i)(^|/)(\.env(?:\.[^/\s]+)?|credentials(?:\.json)?|wp-config\.php|\.git(?:/.*)?|id_rsa|aws/credentials|appsettings\.json|web\.config)(?:$|[/?#\s])'
+  condition: probe_named or probe_sensitive or secret
+falsepositives:
+  - Authorized vulnerability scans
+level: medium
+---
+title: Successful credential use
+id: 8c1a0d2e-4b77-4f1a-9c3e-a7e1b02a0102
+name: artex_b02_cred
+status: experimental
+description: Successful authentication. This rule is one stage of the B02 sequence.
+author: ARTEX Detection Pack
+date: 2026-12-27
+tags:
+  - attack.credential_access
+logsource:
+  product: windows
+  service: security
+detection:
+  cred:
+    EventID: 4624
+  condition: cred
+falsepositives:
+  - Ordinary successful logons
+level: low
+---
+title: Persistence action
+id: 8c1a0d2e-4b77-4f1a-9c3e-a7e1b02a0103
+name: artex_b02_persist
+status: experimental
+description: Scheduled task, service, or account creation. This rule is one stage of the B02 sequence.
+author: ARTEX Detection Pack
+date: 2026-12-27
+tags:
+  - attack.persistence
+logsource:
+  product: windows
+  service: security
+detection:
+  persist:
+    EventID:
+      - 4698
+      - 4720
+      - 7045
+  condition: persist
+falsepositives:
+  - Administrators creating scheduled tasks
+level: low
+---
+title: Reconnaissance followed by credential use and persistence
+id: 8c1a0d2e-4b77-4f1a-9c3e-a7e1b02a0002
+status: experimental
+description: >
+  Suspicious reconnaissance, then successful credential use, then a persistence
+  action from the same source within 24 hours. Ordinary administration is not
+  enough. The local Python engine also joins events by host and user when a
+  process event has no source IP. Sigma correlation support varies by backend.
+author: ARTEX Detection Pack
+date: 2026-12-27
+tags:
+  - attack.reconnaissance
+  - attack.credential_access
+  - attack.persistence
+correlation:
+  type: temporal_ordered
+  rules:
+    - artex_b02_recon
+    - artex_b02_cred
+    - artex_b02_persist
+  group-by:
+    - c-ip
+  timespan: 24h
+falsepositives:
+  - Authorized red-team assessments that follow the same sequence
+level: critical
