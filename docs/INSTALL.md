@@ -4,7 +4,7 @@
 
 - Python 3.11 or newer
 - [uv](https://docs.astral.sh/uv/)
-- Git, and access to this private repository
+- Git
 - Optional: your own short-lived GitHub token for catalog updates. See `docs/TOKEN.md`. Offline log analysis does not need a token.
 
 ## Clone
@@ -13,8 +13,6 @@
 git clone https://github.com/karthikkrs/artex-detection-pack.git
 cd artex-detection-pack
 ```
-
-The repository is private. Sign in to GitHub with an account that can read it before you clone.
 
 ## Create the environment
 

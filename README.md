@@ -4,7 +4,7 @@
 
 This is a local defensive tool for security teams. It looks for activity associated with ARTEX, an open-source agentic AI penetration testing framework, and with related AI attack frameworks. Use it to review web, authentication, and process logs, keep a version catalog of public ARTEX copies, and load Sigma, Microsoft Sentinel, and Splunk rules in your own SIEM.
 
-The GitHub repository is private. Clone it with an account that can read `karthikkrs/artex-detection-pack`. Original pack code is under the MIT License. Third-party indicators and rules keep their own licenses.
+The GitHub repository is public. Original pack code is under the MIT License. Third-party indicators and rules keep their own licenses.
 
 ## What it is useful for
 
@@ -22,7 +22,6 @@ Logs stay on the computer. The analyzer listens on localhost only. It does not s
 - Python 3.11 or newer
 - [uv](https://docs.astral.sh/uv/)
 - Git
-- Access to this private GitHub repository
 - Optional: your own short-lived GitHub token, used only when you ask for a catalog update
 
 The Linux commands below were run while packaging this repository. macOS uses the same shell commands. Windows uses the PowerShell or Command Prompt activation commands in the install section. Daily updates can install a LaunchAgent on macOS, a systemd user timer or crontab line on Linux, and a Task Scheduler task on Windows.
@@ -202,7 +201,7 @@ What you do: clone `https://github.com/karthikkrs/artex-detection-pack.git`, ent
 
 What you should see: Python 3.11 or newer, uv creating `.venv`, the package installing, and the command list that includes `serve` and `analyze-logs`.
 
-![Captured terminal output of the private repository clone, Linux install commands, and the artex_detect help text](docs/screenshots/01-install-terminal.png)
+![Captured terminal output of the repository clone, Linux install commands, and the artex_detect help text](docs/screenshots/01-install-terminal.png)
 
 ### 2. Start the local analyzer
 
