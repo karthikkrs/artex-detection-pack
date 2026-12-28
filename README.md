@@ -198,11 +198,11 @@ These images come from a real Linux run of this pack with the synthetic sample l
 
 ### 1. Install the pack
 
-What you do: clone the repository, create the virtual environment, install the package, and run `python -m artex_detect --help`.
+What you do: clone `https://github.com/karthikkrs/artex-detection-pack.git`, enter the directory, create the virtual environment, install the package, and run `python -m artex_detect --help`.
 
 What you should see: Python 3.11 or newer, uv creating `.venv`, the package installing, and the command list that includes `serve` and `analyze-logs`.
 
-![Captured terminal output of the Linux install commands and the artex_detect help text](docs/screenshots/01-install-terminal.png)
+![Captured terminal output of the private repository clone, Linux install commands, and the artex_detect help text](docs/screenshots/01-install-terminal.png)
 
 ### 2. Start the local analyzer
 
